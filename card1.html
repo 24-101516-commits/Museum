@@ -43,9 +43,18 @@
 </header>
 <section class="art-page">
 <div class="thumbs">
-<img class="angle-thumb on" src="img/image 23.png" alt="Front view" data-orbit="0deg 78deg auto">
-<img class="angle-thumb" src="img/Screenshot_2026-11-09_120150-removebg-preview.png" alt="Side view" data-orbit="90deg 78deg auto">
-<img class="angle-thumb" src="img/Screenshot_2026-11-09_120157-removebg-preview.png" alt="Back view" data-orbit="200deg 78deg auto">
+<button type="button" class="angle-thumb on" data-orbit="0deg 78deg auto">
+<model-viewer src="img/statue_of_khafre_egyptian_museum_cairo.glb" camera-orbit="0deg 78deg auto" interaction-prompt="none" loading="lazy" aria-hidden="true"></model-viewer>
+<span>Front</span>
+</button>
+<button type="button" class="angle-thumb" data-orbit="90deg 78deg auto">
+<model-viewer src="img/statue_of_khafre_egyptian_museum_cairo.glb" camera-orbit="90deg 78deg auto" interaction-prompt="none" loading="lazy" aria-hidden="true"></model-viewer>
+<span>Side</span>
+</button>
+<button type="button" class="angle-thumb" data-orbit="180deg 78deg auto">
+<model-viewer src="img/statue_of_khafre_egyptian_museum_cairo.glb" camera-orbit="180deg 78deg auto" interaction-prompt="none" loading="lazy" aria-hidden="true"></model-viewer>
+<span>Back</span>
+</button>
 </div>
 <div class="art-arch">
 <div class="sparks"></div>
@@ -58,7 +67,6 @@
 <div class="model-wrap">
 <model-viewer id="mainModel"
 src="img/statue_of_khafre_egyptian_museum_cairo.glb"
-poster="img/image%2023.png"
 alt="3D model of the Statue of Khafre"
 camera-controls
 auto-rotate
@@ -82,7 +90,7 @@ ar-scale="auto"
 ar-modes="webxr scene-viewer quick-look">
 <button slot="ar-button" hidden></button>
 </model-viewer>
-<img id="fallbackImg" class="fallback-img" src="img/image 23.png" alt="Egyptian statue" style="display:none">
+<p id="fallbackImg" class="fallback-img" hidden>Unable to load the 3D model. Please reload the page.</p>
 </div>
 </div>
 <div class="hint"><span>↻</span> 360°</div>
@@ -161,7 +169,7 @@ Explore in VR
 </div>
 <div class="story-picture scroll-reveal">
 <div class="story-circle"></div>
-<img src="img/Screenshot_2026-11-09_120150-removebg-preview.png" alt="Side view of the statue">
+<model-viewer src="img/statue_of_khafre_egyptian_museum_cairo.glb" alt="Statue of Khafre" camera-orbit="35deg 80deg auto" interaction-prompt="none" loading="lazy"></model-viewer>
 <span class="story-number">01</span>
 <div class="story-decoration">✦</div>
 </div>
@@ -342,7 +350,7 @@ let stage = document.querySelector(".stage");
 let mv = document.getElementById("mainModel");
 let fallback = document.getElementById("fallbackImg");
 let hint = document.querySelector(".hint");
-let thumbs = document.querySelectorAll(".thumbs img");
+let thumbs = document.querySelectorAll(".angle-thumb");
 let modelFailed = false;
 let resumeTimer;
 let reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -366,7 +374,7 @@ mv.removeAttribute("auto-rotate");
 mv.addEventListener("error",function(){
 modelFailed = true;
 mv.style.display = "none";
-fallback.style.display = "block";
+fallback.hidden = false;
 hint.classList.add("gone");
 });
 mv.addEventListener("camera-change",function(e){
@@ -393,11 +401,7 @@ rotateBtn.innerText = "Ⅱ";
 },5000);
 }
 }else{
-fallback.style.opacity = 0;
-setTimeout(function(){
-fallback.src = t.src;
-fallback.style.opacity = 1;
-},220);
+
 }
 };
 });
@@ -521,11 +525,11 @@ document.getElementById("doneInfo").onclick = function(){
 infoBox.close();
 };
 async function openAR(model){
-if(typeof model.activateAR === "function" && model.canActivateAR){
+if(model.canActivateAR){
 try{
 await model.activateAR();
 }catch(e){
-showInfo("AR Experience","AR could not start. Check camera permissions and make sure the 3D model has loaded.");
+showInfo("AR Experience","AR could not start. Please check your device and camera permissions.");
 }
 }else{
 showInfo("View in Your Space","Open this website using HTTPS on a compatible mobile or tablet device to experience augmented reality.");
@@ -661,7 +665,7 @@ numbers.forEach(function(number){
 numberObserver.observe(number);
 });
 let story = document.querySelector(".artifact-story");
-let storyPicture = document.querySelector(".story-picture img, .story-picture model-viewer");
+let storyPicture = document.querySelector(".story-picture model-viewer");
 let storyBg = document.querySelector(".story-background");
 window.addEventListener("scroll",function(){
 if(reduced){
@@ -670,7 +674,7 @@ return;
 let rect = story.getBoundingClientRect();
 if(rect.top<window.innerHeight && rect.bottom>0){
 let move = (window.innerHeight/2-rect.top-rect.height/2)*0.07;
-if(storyPicture) storyPicture.style.transform = "translateY("+move+"px)";
+storyPicture.style.transform = "translateY("+move+"px)";
 storyBg.style.transform = "translateY("+(move*0.5)+"px)";
 }
 },{passive:true});

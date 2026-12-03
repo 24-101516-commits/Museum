@@ -3,13 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mosque Pulpit | NMEC</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<title>NMEC Museum</title>
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.1.0/model-viewer.min.js"></script>
 </head>
-<body class="art-body detail-body card-four" data-id="4">
+<body>
 <header class="nav">
 <div class="logo" onclick="location.href='index.html'">
 <span class="logo-icon">
@@ -22,277 +20,177 @@
 <p>NATIONAL MUSEUM OF<br>EGYPTIAN CIVILIZATION</p>
 </div>
 <nav class="links" id="links">
-<a href="index.html#home">Home</a>
-<a href="index.html#eras">About</a>
+<a href="#home">Home</a>
+<a href="#eras">About</a>
 <a href="artifacts.html">Artifacts</a>
 <a href="#visit">Contact</a>
-<a href="index.html#gallery">Gallery</a>
+<a href="#gallery">Gallery</a>
 <a href="#visit">Visit</a>
 </nav>
 <div class="nav-right">
-<span class="search" onclick="location.href='artifacts.html#filters'">
+<span class="search" id="search">
 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
 <circle cx="10" cy="10" r="6"/>
 <path d="M15 15L21 21"/>
 </svg>
 </span>
 <span class="lang"><b id="english">EN</b> / <b id="arabic">AR</b></span>
-<a class="btn nav-visit" href="https://nmec.gov.eg/" target="_blank" rel="noopener">PLAN YOUR VISIT</a>
+<button class="btn" onclick="goVisit()">PLAN YOUR VISIT</button>
 <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
 </div>
 </header>
-<section class="art-page">
-<div class="thumbs">
-<button class="angle-thumb on" data-orbit="0deg 78deg auto"><span>Front</span></button>
-<button class="angle-thumb" data-orbit="90deg 78deg auto"><span>Side</span></button>
-<button class="angle-thumb" data-orbit="200deg 78deg auto"><span>Back</span></button>
+<div class="search-box" id="searchBox" hidden>
+<input type="search" id="searchInput" placeholder="Search artifacts...">
+<button class="btn" id="searchGo">Search</button>
+<button class="search-close" id="searchClose">×</button>
 </div>
-<div class="art-arch">
-<div class="sparks"></div>
-<div class="pedestal">
-<span class="ring"></span>
-<span class="ring r2"></span>
+<section class="hero" id="home">
+<p class="hero-small">Discover the story of Egypt</p>
+<h1>A JOURNEY<br><span>THROUGH TIME</span></h1>
+<p class="hero-p">Journey through thousands of years of Egyptian history, where extraordinary civilizations, timeless treasures, and remarkable human stories come together.</p>
+<div class="hero-btns">
+<button class="btn" onclick="goSection('eras')">Explore the museum</button>
+<button class="btn outline" onclick="goArtifacts()">Discover our collections</button>
 </div>
-<div class="shadow"></div>
-<div class="stage">
-<div class="model-wrap">
-<model-viewer id="mainModel"
-src="img/mosque_pulpit_minbar.glb"
-alt="3D model of the Mosque Pulpit"
+<div class="hero-stats">
+<div><b>3 Civilizations</b><span>One Museum</span></div>
+<div><b>5,000+</b><span>Artifacts</span></div>
+<div><b>Multilingual</b><span>Guided Tours</span></div>
+</div>
+</section>
+<section class="eras" id="eras">
+<div class="eras-text">
+<p class="tag">OUR STORY</p>
+<h2>EXPLORE<br><span>THE ERAS</span></h2>
+<p class="desc">Three distinct periods, one continuous story of a remarkable civilization.</p>
+<button class="btn" onclick="goSection('history')">Discover Our Story →</button>
+<div class="lotus"><i></i><span>❀</span><i></i></div>
+</div>
+<div class="era-cards">
+<div class="era-card">
+<div class="arch"><img src="img/image 7.png" alt="Ancient Egypt"></div>
+<h3>Ancient Egypt</h3>
+<p>Pharaohs, temples and the birth of one of the world's first great civilizations.</p>
+<button class="link-btn" onclick="goEra('ancient')">Explore →</button>
+</div>
+<div class="era-card">
+<div class="arch"><img src="img/image 8.png" alt="Islamic Egypt"></div>
+<h3>Islamic Egypt</h3>
+<p>Science, architecture and craftsmanship that flourished in a golden age.</p>
+<button class="link-btn" onclick="goEra('islamic')">Explore →</button>
+</div>
+<div class="era-card">
+<div class="arch"><img src="img/image 9.png" alt="Coptic Egypt"></div>
+<h3>Coptic Egypt</h3>
+<p>Faith, art and monastic tradition that shaped Egypt's Christian heritage.</p>
+<button class="link-btn" onclick="goEra('coptic')">Explore →</button>
+</div>
+</div>
+</section>
+<section class="arts" id="artifacts">
+<div class="arts-text">
+<p class="tag">FEATURED ARTIFACTS</p>
+<h2>ICONIC PIECES<br>OF EGYPT</h2>
+<p class="desc">A curated selection of remarkable artifacts that reflect Egypt's rich history, beliefs, and artistic mastery across the ages.</p>
+<button class="btn" onclick="goArtifacts()">Explore the Collection →</button>
+</div>
+<div class="art-cards">
+<div class="art-card" onclick="showInfo('ankh')">
+<div class="art-img"><img src="img/ankh.png" alt="Ankh Cross"></div>
+<h3>Ankh Cross</h3>
+<p>A sacred symbol of life and eternal existence in Ancient Egypt.</p>
+</div>
+<div class="art-card" onclick="showInfo('statue')">
+<div class="art-img"><img src="img/image 23.png" alt="Egyptian Statue"></div>
+<h3>Egyptian Statue</h3>
+<p>A remarkable example of ancient Egyptian sculpture and craftsmanship.</p>
+</div>
+</div>
+</section>
+<section class="years" id="history">
+<div class="years-text">
+<h2>5000+ YEARS OF HISTORY</h2>
+<h4>A LEGACY THAT LIVES FOREVER</h4>
+<p>Journey through thousands of years of history, where ancient wonders, timeless art, and extraordinary civilizations tell the story of Egypt.</p>
+</div>
+<img src="img/Sepia Egyptian Landmarks Landscape 1.png" alt="Egyptian landmarks">
+</section>
+<section class="gallery" id="gallery">
+<div class="gallery-text">
+<p class="tag2">PERMANENT GALLERY</p>
+<h2>THE ROYAL<br>MUMMIES<br>HALL</h2>
+<p>Stand before twenty-two kings and queens of ancient Egypt, presented in a hall that evokes the hush of the Valley of the Kings.</p>
+<button class="btn sm" onclick="showInfo('mummies')">Explore the Gallery →</button>
+</div>
+<img src="img/mummies.png" alt="Royal Mummies Hall">
+</section>
+<section class="more" id="experience">
+<div class="more-text">
+<h2>MORE THAN<br><span>A MUSEUM</span></h2>
+<p>Overlooking the Ain El-Sira lake in historic Fustat, the National Museum of Egyptian Civilization is the first museum to present the full arc of Egypt's story — from prehistory to the present day — under one roof.</p>
+</div>
+<div class="stats">
+<div>
+<span>
+<svg width="25" height="25" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2">
+<path d="M3 9L16 2L29 9H3ZM5 12H27M7 12V26M13 12V26M19 12V26M25 12V26M3 27H29M2 30H30"/>
+</svg>
+</span>
+<h3>50,000+</h3>
+<p>Artifacts</p>
+</div>
+<div>
+<span>
+<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+<path d="M6 3H18M6 21H18M7 3V7L12 12L17 7V3M7 21V17L12 12L17 17V21"/>
+</svg>
+</span>
+<h3>7</h3>
+<p>Historical Periods</p>
+</div>
+<div>
+<span>
+<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+<circle cx="12" cy="12" r="9"/>
+<ellipse cx="12" cy="12" rx="4" ry="9"/>
+<path d="M3 12H21M5 7H19M5 17H19"/>
+</svg>
+</span>
+<h3>Millions</h3>
+<p>Visitors Worldwide</p>
+</div>
+</div>
+<model-viewer id="coffin"
+src="img/coffin_of_ankh-khonsu.glb"
+alt="Coffin of Ankh-khonsu"
 camera-controls
 auto-rotate
-auto-rotate-delay="1200"
-rotation-per-second="20deg"
-camera-orbit="0deg 78deg auto"
-field-of-view="28deg"
-min-field-of-view="18deg"
-max-field-of-view="40deg"
+auto-rotate-delay="1500"
+rotation-per-second="8deg"
+camera-orbit="0deg 80deg 100%"
+field-of-view="25deg"
+min-camera-orbit="auto auto 50%"
+max-camera-orbit="auto auto 180%"
+shadow-intensity="1"
+shadow-softness="0.8"
+exposure="1.1"
 interaction-prompt="none"
-shadow-intensity="1.2"
-shadow-softness="1"
-exposure="1.05"
-touch-action="pan-y"
-loading="eager"
-reveal="auto"
-disable-pan
 ar
+ar-modes="webxr scene-viewer quick-look"
 ar-placement="floor"
-ar-scale="auto"
-ar-modes="webxr scene-viewer quick-look">
-<button slot="ar-button" hidden></button>
+touch-action="pan-y">
+<button slot="ar-button" style="display:none"></button>
 </model-viewer>
-<p id="fallbackImg" class="fallback-img" style="display:none">Unable to load the 3D model. Please reload the page.</p>
-</div>
-</div>
-<div class="hint"><span>↻</span> 360°</div>
-<div class="card-model-controls">
-<button id="rotateBtn" title="Pause rotation">Ⅱ</button>
-<button id="resetBtn" title="Reset view">↻</button>
+<div class="coffin-controls">
+<button id="rotateBtn" title="Rotation">Ⅱ</button>
+<button id="resetBtn" title="Reset">↻</button>
 <button id="zoomIn" title="Zoom in">+</button>
 <button id="zoomOut" title="Zoom out">−</button>
-</div>
-</div>
-<div class="pager">
-<a class="prev" href="card3.html">‹ Previous</a>
-<span class="count">04 / 05</span>
-<a class="next" href="card5.html">Next ›</a>
-</div>
-<div class="art-info">
-<span class="artifact-tag">✦ ISLAMIC ERA</span>
-<h1>Mosque Pulpit</h1>
-<p class="sub">Art and Faith</p>
-<div class="line"></div>
-<p class="info-p">A mosque pulpit, or minbar, illustrating the architectural and decorative traditions of Islamic art.</p>
-<div class="facts">
-<div class="fact">
-<span class="fact-icon">♛</span>
-<strong>PERIOD</strong>
-<p>Islamic period</p>
-</div>
-<div class="fact">
-<span class="fact-icon">◇</span>
-<strong>MATERIAL</strong>
-<p>Wood</p>
-</div>
-<div class="fact">
-<span class="fact-icon">↕</span>
-<strong>ERA</strong>
-<p>Islamic Egypt</p>
-</div>
-<div class="fact">
-<span class="fact-icon">▦</span>
-<strong>ORIGIN</strong>
-<p>Islamic Egypt</p>
-</div>
-</div>
-<div class="btns">
-<button class="btn grad" id="view3dBtn">View in 3D ↗</button>
-<button class="btn outline" id="favBtn">♡ Add to Favorites</button>
-</div>
-<div class="about-section">
-<h2>About This Artifact</h2>
-<div class="line"></div>
-<p class="about-p">The minbar is used for sermons and reflects the craftsmanship of Islamic religious architecture.<span id="moreText"> Explore the object from different angles to observe its form and craftsmanship.</span></p>
-<button class="read" id="readBtn">Read More ⌄</button>
-</div>
-<div class="xr-buttons">
-<button class="btn grad" id="arBtn">
-<svg width="20" height="20" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5">
-<path d="M3 12V3H12M20 3H29V12M29 20V29H20M12 29H3V20M16 8L23 12V20L16 24L9 20V12L16 8Z"/>
-</svg>
-View in AR
-</button>
-<button class="btn outline" id="vrBtn">
-<svg width="24" height="20" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.5">
-<rect x="2" y="4" width="28" height="16" rx="5"/>
-<circle cx="10" cy="12" r="4"/>
-<circle cx="22" cy="12" r="4"/>
-<path d="M14 12H18"/>
-</svg>
-Explore in VR
-</button>
-</div>
+<button id="arView">View in AR</button>
 </div>
 </section>
-<section class="artifact-story" id="story">
-<div class="story-background">
-<img class="dynamic-image" data-image="Ancient Egyptian Sarcophagus Relief" alt="">
-</div>
-<div class="story-picture scroll-reveal">
-<div class="story-circle"></div>
-<model-viewer src="img/mosque_pulpit_minbar.glb" alt="Mosque Pulpit" camera-orbit="35deg 80deg auto" loading="lazy" interaction-prompt="none"></model-viewer>
-<span class="story-number">04</span>
-<div class="story-decoration">✦</div>
-</div>
-<div class="story-content scroll-reveal">
-<p class="tag">BEHIND THE ARTIFACT</p>
-<h2>THE STORY<br><span>BEHIND THE ARTIFACT</span></h2>
-<div class="line"></div>
-<p>A mosque pulpit, or minbar, illustrating the architectural and decorative traditions of Islamic art.</p>
-<p>The minbar is used for sermons and reflects the craftsmanship of Islamic religious architecture.</p>
-<div class="story-facts">
-<div>
-<h3>Wood</h3>
-<p>Material</p>
-</div>
-<div>
-<h3>Islamic Egypt</h3>
-<p>Historical Period</p>
-</div>
-</div>
-<button class="btn grad" id="storyBtn">Discover the Details →</button>
-</div>
-</section>
-<section class="artifact-discover" id="discover">
-<div class="discover-heading scroll-reveal">
-<p class="tag">A CLOSER LOOK</p>
-<h2>DISCOVER THE<br><span>HIDDEN DETAILS</span></h2>
-<p>Explore the artistic details and symbolism behind this remarkable artifact.</p>
-</div>
-<div class="discover-content">
-<div class="discover-model scroll-reveal">
-<div class="discover-arch"></div>
-<div class="discover-light"></div>
-<model-viewer id="detailModel"
-src="img/mosque_pulpit_minbar.glb"
-alt="Interactive Mosque Pulpit"
-camera-controls
-auto-rotate
-rotation-per-second="12deg"
-camera-orbit="0deg 78deg auto"
-field-of-view="28deg"
-min-field-of-view="15deg"
-max-field-of-view="45deg"
-shadow-intensity="1"
-shadow-softness="1"
-exposure="1.05"
-interaction-prompt="none"
-ar
-ar-placement="floor"
-ar-scale="auto"
-ar-modes="webxr scene-viewer quick-look"
-touch-action="pan-y"
-loading="lazy">
-<button slot="ar-button" hidden></button>
-</model-viewer>
-<div class="discover-platform"></div>
-<div class="discover-controls">
-<button id="detailRotate" title="Pause rotation">Ⅱ</button>
-<button id="detailReset" title="Reset view">↻</button>
-<button id="detailPlus" title="Zoom in">+</button>
-<button id="detailMinus" title="Zoom out">−</button>
-</div>
-</div>
-<div class="discover-options scroll-reveal">
-<button class="discover-option active" data-detail="0">
-<span>01</span>
-<div>
-<h3>Front View</h3>
-<p>Observe the overall form from the front.</p>
-</div>
-<span>→</span>
-</button>
-<button class="discover-option" data-detail="1">
-<span>02</span>
-<div>
-<h3>Side View</h3>
-<p>Explore the profile and carved details.</p>
-</div>
-<span>→</span>
-</button>
-<button class="discover-option" data-detail="2">
-<span>03</span>
-<div>
-<h3>Back View</h3>
-<p>Examine the object from another angle.</p>
-</div>
-<span>→</span>
-</button>
-<div class="discover-description">
-<h3 id="discoverTitle">Front View</h3>
-<p id="discoverText">Observe the overall form from the front.</p>
-</div>
-<div class="experience-buttons">
-<button class="btn grad" id="discoverAR">Experience in AR →</button>
-<button class="btn outline" id="discoverVR">Explore in VR</button>
-</div>
-</div>
-</div>
-<div class="discover-bottom scroll-reveal">
-<a href="card3.html">‹ Previous Artifact</a>
-<span>04 / 05</span>
-<a href="card5.html">Next Artifact →</a>
-</div>
-</section>
-<div class="model-overlay" id="modelOverlay">
-<div class="model-box">
-<button class="model-close" id="closeModel" aria-label="Close">✕</button>
-<h2>Explore in 3D</h2>
-<p>Drag to rotate · Scroll to zoom · View in AR</p>
-<model-viewer id="bigModel"
-data-src="img/mosque_pulpit_minbar.glb"
-alt="Mosque Pulpit"
-camera-controls
-auto-rotate
-camera-orbit="0deg 78deg auto"
-field-of-view="28deg"
-shadow-intensity="1"
-exposure="1.05"
-ar
-ar-placement="floor"
-ar-scale="auto"
-ar-modes="webxr scene-viewer quick-look">
-</model-viewer>
-</div>
-</div>
-<dialog class="info-box" id="infoBox">
-<button class="info-close" id="closeInfo">×</button>
-<h2 id="infoTitle"></h2>
-<p id="infoText"></p>
-<button class="btn grad" id="doneInfo">Close</button>
-</dialog>
 <footer id="visit">
-<div class="footer-col footer-about">
+<div class="f-about">
 <div class="logo">
 <span class="logo-icon">
 <svg width="28" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2">
@@ -301,25 +199,25 @@ ar-modes="webxr scene-viewer quick-look">
 </span>
 <h2>NMEC</h2>
 </div>
-<p>One museum, three eras — the continuous story of Egyptian civilization in Fustat, Old Cairo.</p>
+<p><b>One museum, three eras — the continuous story of Egyptian civilization in Fustat, Old Cairo.</b></p>
 </div>
-<div class="footer-col">
+<div>
 <h4>Quick Links</h4>
-<a href="index.html">Home</a>
-<a href="artifacts.html">Artifacts</a>
-<a href="#visit">Visit</a>
-<a href="index.html#eras">About</a>
-<a href="https://nmec.gov.eg/" target="_blank" rel="noopener">Contact</a>
+<p onclick="goSection('home')">Home</p>
+<p onclick="goArtifacts()">Artifacts</p>
+<p onclick="goVisit()">Visit</p>
+<p onclick="goSection('eras')">About</p>
+<p onclick="showInfo('contact')">Contact</p>
 </div>
-<div class="footer-col">
+<div>
 <h4>Visit</h4>
-<a href="https://nmec.gov.eg/" target="_blank" rel="noopener">Opening Hours</a>
-<a href="https://nmec.gov.eg/" target="_blank" rel="noopener">Tickets</a>
-<a href="https://www.google.com/maps/search/?api=1&query=National+Museum+of+Egyptian+Civilization" target="_blank" rel="noopener">How to Get Here</a>
-<a href="https://nmec.gov.eg/" target="_blank" rel="noopener">Museum Map</a>
-<a href="https://nmec.gov.eg/" target="_blank" rel="noopener">Accessibility</a>
+<p onclick="showInfo('hours')">Opening Hours</p>
+<p onclick="goVisit()">Tickets</p>
+<p onclick="goMap()">How to Get Here</p>
+<p onclick="goMap()">Museum Map</p>
+<p onclick="showInfo('accessibility')">Accessibility</p>
 </div>
-<div class="footer-col">
+<div>
 <h4>Follow Us</h4>
 <div class="social">
 <span onclick="window.open('https://www.instagram.com/nmecmuseum/','_blank')">◎</span>
@@ -327,190 +225,147 @@ ar-modes="webxr scene-viewer quick-look">
 <span onclick="window.open('https://www.youtube.com/results?search_query=NMEC+Museum','_blank')">▷</span>
 </div>
 </div>
-<div class="footer-bottom">
-<span>© 2024 National Museum of Egyptian Civilization. All rights reserved.</span>
-<span>Privacy Policy | Terms of Use</span>
-</div>
+<p class="copy">© 2024 National Museum of Egyptian Civilization. All rights reserved.</p>
 </footer>
-<button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+<dialog id="infoBox" class="info-box">
+<button id="closeInfo" class="info-close">×</button>
+<h2 id="infoTitle"></h2>
+<p id="infoText"></p>
+<button class="btn" id="doneInfo">Close</button>
+</dialog>
 <script>
-let body = document.body;
-let id = body.dataset.id;
-let arch = document.querySelector(".art-arch");
-let stage = document.querySelector(".stage");
-let mv = document.getElementById("mainModel");
-let fallback = document.getElementById("fallbackImg");
-let hint = document.querySelector(".hint");
-let thumbs = document.querySelectorAll(".thumbs [data-orbit]");
-let modelFailed = false;
-let resumeTimer;
-let reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-let sparks = document.querySelector(".sparks");
-if(!reduced){
-for(let i=0;i<18;i++){
-let spark = document.createElement("span");
-let size = 3+Math.random()*6;
-spark.className = "spark";
-spark.style.width = size+"px";
-spark.style.height = size+"px";
-spark.style.left = (10+Math.random()*80)+"%";
-spark.style.setProperty("--dx",(Math.random()*6-3)+"vw");
-spark.style.animationDuration = (6+Math.random()*6)+"s";
-spark.style.animationDelay = (Math.random()*8)+"s";
-sparks.appendChild(spark);
-}
-}else{
-mv.removeAttribute("auto-rotate");
-}
-mv.addEventListener("error",function(){
-modelFailed = true;
-mv.style.display = "none";
-fallback.style.display = "block";
-hint.classList.add("gone");
-});
-mv.addEventListener("camera-change",function(e){
-if(e.detail && e.detail.source === "user-interaction"){
-hint.classList.add("gone");
-}
-});
+let coffin = document.getElementById("coffin");
 let rotateBtn = document.getElementById("rotateBtn");
-thumbs.forEach(function(t){
-t.onclick = function(){
-thumbs.forEach(function(x){
-x.classList.remove("on");
-});
-t.classList.add("on");
-if(!modelFailed){
-mv.autoRotate = false;
+let resetBtn = document.getElementById("resetBtn");
+let zoomIn = document.getElementById("zoomIn");
+let zoomOut = document.getElementById("zoomOut");
+let arView = document.getElementById("arView");
+let distance = 100;
+function goSection(id){
+document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+function goArtifacts(){
+location.href = "artifacts.html";
+}
+function goEra(era){
+location.href = "artifacts.html?era=" + era;
+}
+function goVisit(){
+window.open("https://nmec.gov.eg/","_blank");
+}
+function goMap(){
+window.open("https://www.google.com/maps/search/?api=1&query=National+Museum+of+Egyptian+Civilization","_blank");
+}
+coffin.onclick = function(){
+if(coffin.hasAttribute("auto-rotate")){
+coffin.removeAttribute("auto-rotate");
 rotateBtn.innerText = "▷";
-mv.cameraOrbit = t.dataset.orbit;
-clearTimeout(resumeTimer);
-if(!reduced){
-resumeTimer = setTimeout(function(){
-mv.autoRotate = true;
+}else{
+coffin.setAttribute("auto-rotate","");
 rotateBtn.innerText = "Ⅱ";
-},5000);
-}
-}else{
-fallback.style.opacity = 0;
-setTimeout(function(){
-if(t.src) fallback.src = t.src;
-fallback.style.opacity = 1;
-},220);
 }
 };
-});
-if(!reduced){
-arch.addEventListener("pointermove",function(e){
-if(e.pointerType === "touch"){
-return;
-}
-let r = arch.getBoundingClientRect();
-let px = (e.clientX-r.left)/r.width-0.5;
-let py = (e.clientY-r.top)/r.height-0.5;
-stage.style.transform = "rotateY("+(px*8)+"deg) rotateX("+(-py*5)+"deg)";
-arch.style.setProperty("--mouse-x",(px+0.5)*100+"%");
-arch.style.setProperty("--mouse-y",(py+0.5)*100+"%");
-});
-arch.addEventListener("pointerleave",function(){
-stage.style.transform = "";
-});
-}
 rotateBtn.onclick = function(){
-clearTimeout(resumeTimer);
-mv.autoRotate = !mv.autoRotate;
-rotateBtn.innerText = mv.autoRotate ? "Ⅱ" : "▷";
-};
-let zoom = 28;
-document.getElementById("resetBtn").onclick = function(){
-clearTimeout(resumeTimer);
-zoom = 28;
-mv.cameraOrbit = "0deg 78deg auto";
-mv.fieldOfView = "28deg";
-if(mv.loaded){
-mv.resetTurntableRotation();
-mv.jumpCameraToGoal();
-}
-};
-document.getElementById("zoomIn").onclick = function(){
-zoom = Math.max(18,zoom-3);
-mv.fieldOfView = zoom+"deg";
-};
-document.getElementById("zoomOut").onclick = function(){
-zoom = Math.min(40,zoom+3);
-mv.fieldOfView = zoom+"deg";
-};
-let favBtn = document.getElementById("favBtn");
-let favKey = "nmec-fav-"+id;
-let language = "en";
-function paintFav(value){
-favBtn.classList.toggle("active",value);
-if(language === "ar"){
-favBtn.innerText = value ? "♥ تمت الإضافة للمفضلة" : "♡ أضف للمفضلة";
+if(coffin.hasAttribute("auto-rotate")){
+coffin.removeAttribute("auto-rotate");
+rotateBtn.innerText = "▷";
 }else{
-favBtn.innerText = value ? "♥ Added to Favorites" : "♡ Add to Favorites";
+coffin.setAttribute("auto-rotate","");
+rotateBtn.innerText = "Ⅱ";
 }
-}
-try{
-paintFav(localStorage.getItem(favKey)==="1");
-}catch(e){
-paintFav(false);
-}
-favBtn.onclick = function(){
-let value = !favBtn.classList.contains("active");
-paintFav(value);
-try{
-localStorage.setItem(favKey,value ? "1" : "0");
-}catch(e){}
-favBtn.classList.remove("pop");
-void favBtn.offsetWidth;
-favBtn.classList.add("pop");
 };
-let readBtn = document.getElementById("readBtn");
-let moreText = document.getElementById("moreText");
-readBtn.onclick = function(){
-let open = moreText.classList.toggle("show");
-if(language === "ar"){
-readBtn.innerText = open ? "عرض أقل ⌃" : "اقرأ المزيد ⌄";
+resetBtn.onclick = function(){
+distance = 100;
+coffin.cameraOrbit = "0deg 80deg 100%";
+coffin.fieldOfView = "25deg";
+coffin.resetTurntableRotation();
+coffin.setAttribute("auto-rotate","");
+rotateBtn.innerText = "Ⅱ";
+};
+zoomIn.onclick = function(){
+distance = Math.max(50,distance-10);
+coffin.cameraOrbit = "auto auto " + distance + "%";
+};
+zoomOut.onclick = function(){
+distance = Math.min(180,distance+10);
+coffin.cameraOrbit = "auto auto " + distance + "%";
+};
+arView.onclick = function(){
+if(coffin.canActivateAR){
+coffin.activateAR();
 }else{
-readBtn.innerText = open ? "Read Less ⌃" : "Read More ⌄";
+showInfo("ar");
 }
 };
-let overlay = document.getElementById("modelOverlay");
-let big = document.getElementById("bigModel");
-let openBtn = document.getElementById("view3dBtn");
-let closeBtn = document.getElementById("closeModel");
-function openOverlay(){
-if(!big.getAttribute("src")){
-big.setAttribute("src",big.dataset.src);
-}
-big.autoRotate = !reduced;
-overlay.classList.add("open");
-body.classList.add("noscroll");
-closeBtn.focus();
-}
-function closeOverlay(){
-overlay.classList.remove("open");
-body.classList.remove("noscroll");
-big.autoRotate = false;
-openBtn.focus();
-}
-openBtn.onclick = openOverlay;
-closeBtn.onclick = closeOverlay;
-overlay.onclick = function(e){
-if(e.target === overlay){
-closeOverlay();
-}
+let menuBtn = document.getElementById("menuBtn");
+let links = document.getElementById("links");
+menuBtn.onclick = function(){
+links.classList.toggle("active");
 };
-document.addEventListener("keydown",function(e){
-if(e.key === "Escape" && overlay.classList.contains("open")){
-closeOverlay();
-}
+let navLinks = document.querySelectorAll(".links a");
+navLinks.forEach(function(link){
+link.onclick = function(){
+links.classList.remove("active");
+};
 });
+let search = document.getElementById("search");
+let searchBox = document.getElementById("searchBox");
+let searchInput = document.getElementById("searchInput");
+search.onclick = function(){
+searchBox.hidden = !searchBox.hidden;
+if(!searchBox.hidden){
+searchInput.focus();
+}
+};
+document.getElementById("searchClose").onclick = function(){
+searchBox.hidden = true;
+};
+function searchArtifacts(){
+let value = searchInput.value.trim();
+if(value !== ""){
+location.href = "artifacts.html?search=" + encodeURIComponent(value);
+}
+}
+document.getElementById("searchGo").onclick = searchArtifacts;
+searchInput.onkeydown = function(e){
+if(e.key === "Enter"){
+searchArtifacts();
+}
+};
+let information = {
+ankh:{
+title:"The Ankh Cross",
+text:"The Ankh was one of the most important symbols in ancient Egypt. It represented life and eternal existence."
+},
+statue:{
+title:"Egyptian Sculpture",
+text:"Ancient Egyptian statues expressed religious beliefs, royal authority and artistic craftsmanship. Discover more sculptures in our artifact collection."
+},
+mummies:{
+title:"The Royal Mummies Hall",
+text:"Discover the royal mummies of ancient Egypt and learn about the kings, queens and burial traditions that shaped Egyptian history."
+},
+contact:{
+title:"Contact NMEC",
+text:"Visit the official NMEC website for current contact information and visitor services."
+},
+hours:{
+title:"Opening Hours",
+text:"Please check the official museum website for current opening hours before your visit."
+},
+accessibility:{
+title:"Accessibility",
+text:"Contact the museum before your visit for information about accessible facilities and visitor assistance."
+},
+ar:{
+title:"Experience Augmented Reality",
+text:"Open this website using HTTPS on a compatible mobile or tablet device. Tap View in AR and allow camera access."
+}
+};
 let infoBox = document.getElementById("infoBox");
-function showInfo(title,text){
-document.getElementById("infoTitle").innerText = title;
-document.getElementById("infoText").innerText = text;
+function showInfo(type){
+document.getElementById("infoTitle").innerText = information[type].title;
+document.getElementById("infoText").innerText = information[type].text;
 infoBox.showModal();
 }
 document.getElementById("closeInfo").onclick = function(){
@@ -519,110 +374,7 @@ infoBox.close();
 document.getElementById("doneInfo").onclick = function(){
 infoBox.close();
 };
-async function openAR(model){
-if(typeof model.activateAR === "function" && model.canActivateAR){
-try{
-await model.activateAR();
-}catch(e){
-showInfo("AR Experience","AR could not start. Check camera permissions and make sure the 3D model has loaded.");
-}
-}else{
-showInfo("View in Your Space","Open this website using HTTPS on a compatible mobile or tablet device to experience augmented reality.");
-}
-}
-document.getElementById("arBtn").onclick = function(){
-openAR(mv);
-};
-document.getElementById("vrBtn").onclick = function(){
-location.href = "vr.html?id=4";
-};
-document.getElementById("storyBtn").onclick = function(){
-document.getElementById("discover").scrollIntoView({behavior:reduced ? "auto" : "smooth"});
-};
-let detailModel = document.getElementById("detailModel");
-let detailOptions = document.querySelectorAll(".discover-option");
-let detailTitle = document.getElementById("discoverTitle");
-let detailText = document.getElementById("discoverText");
-let detailZoom = 28;
-let detailData = [
-{
-title:"Front View",
-titleAr:"الواجهة الأمامية",
-text:"Observe the overall form from the front.",
-textAr:"شاهد الشكل العام من الأمام.",
-orbit:"0deg 70deg auto",
-zoom:20
-},
-{
-title:"Side View",
-titleAr:"الجانب",
-text:"Explore the profile and carved details.",
-textAr:"استكشف التفاصيل من الجانب.",
-orbit:"90deg 85deg auto",
-zoom:24
-},
-{
-title:"Back View",
-titleAr:"الخلف",
-text:"Examine the object from another angle.",
-textAr:"شاهد القطعة من زاوية أخرى.",
-orbit:"200deg 78deg auto",
-zoom:28
-}
-];
-let detailRotate = document.getElementById("detailRotate");
-let selectedDetail = 0;
-function showDetail(index){
-selectedDetail = index;
-let item = detailData[index];
-detailOptions.forEach(function(option){
-option.classList.toggle("active",Number(option.dataset.detail)===index);
-});
-detailModel.autoRotate = false;
-detailRotate.innerText = "▷";
-detailModel.cameraOrbit = item.orbit;
-detailZoom = item.zoom;
-detailModel.fieldOfView = detailZoom+"deg";
-detailTitle.innerText = language === "ar" ? item.titleAr : item.title;
-detailText.innerText = language === "ar" ? item.textAr : item.text;
-let description = document.querySelector(".discover-description");
-description.classList.remove("change");
-void description.offsetWidth;
-description.classList.add("change");
-}
-detailOptions.forEach(function(option){
-option.onclick = function(){
-showDetail(Number(option.dataset.detail));
-};
-});
-detailRotate.onclick = function(){
-detailModel.autoRotate = !detailModel.autoRotate;
-detailRotate.innerText = detailModel.autoRotate ? "Ⅱ" : "▷";
-};
-document.getElementById("detailReset").onclick = function(){
-detailZoom = 28;
-detailModel.cameraOrbit = "0deg 78deg auto";
-detailModel.fieldOfView = "28deg";
-if(detailModel.loaded){
-detailModel.resetTurntableRotation();
-detailModel.jumpCameraToGoal();
-}
-};
-document.getElementById("detailPlus").onclick = function(){
-detailZoom = Math.max(15,detailZoom-3);
-detailModel.fieldOfView = detailZoom+"deg";
-};
-document.getElementById("detailMinus").onclick = function(){
-detailZoom = Math.min(45,detailZoom+3);
-detailModel.fieldOfView = detailZoom+"deg";
-};
-document.getElementById("discoverAR").onclick = function(){
-openAR(detailModel);
-};
-document.getElementById("discoverVR").onclick = function(){
-location.href = "vr.html?id=4";
-};
-let revealItems = document.querySelectorAll(".scroll-reveal");
+let sections = document.querySelectorAll(".eras-text,.era-card,.arts-text,.art-card,.years-text,.gallery,.more-text,.stats");
 let observer = new IntersectionObserver(function(entries){
 entries.forEach(function(entry){
 if(entry.isIntersecting){
@@ -630,129 +382,36 @@ entry.target.classList.add("visible");
 observer.unobserve(entry.target);
 }
 });
-},{threshold:0.1});
-revealItems.forEach(function(item){
-observer.observe(item);
+},{threshold:0.12});
+sections.forEach(function(section){
+section.classList.add("reveal");
+observer.observe(section);
 });
-let numbers = document.querySelectorAll(".animated-number");
-let numberObserver = new IntersectionObserver(function(entries){
-entries.forEach(function(entry){
-if(entry.isIntersecting){
-let number = entry.target;
-let end = Number(number.dataset.number);
-let current = 0;
-if(reduced){
-number.innerText = "0"+end;
-}else{
-let timer = setInterval(function(){
-current++;
-number.innerText = current<10 ? "0"+current : current;
-if(current>=end){
-clearInterval(timer);
-}
-},180);
-}
-numberObserver.unobserve(number);
-}
-});
-},{threshold:0.5});
-numbers.forEach(function(number){
-numberObserver.observe(number);
-});
-let story = document.querySelector(".artifact-story");
-let storyPicture = document.querySelector(".story-picture img, .story-picture model-viewer");
-let storyBg = document.querySelector(".story-background");
-window.addEventListener("scroll",function(){
-if(reduced){
-return;
-}
-let rect = story.getBoundingClientRect();
-if(rect.top<window.innerHeight && rect.bottom>0){
-let move = (window.innerHeight/2-rect.top-rect.height/2)*0.07;
-if(storyPicture) storyPicture.style.transform = "translateY("+move+"px)";
-storyBg.style.transform = "translateY("+(move*0.5)+"px)";
-}
-},{passive:true});
-function loadImage(element,name){
-let extensions = [".png",".jpg",".jpeg",".webp",".jfif"];
-let index = 0;
-element.onerror = function(){
-index++;
-if(index<extensions.length){
-element.src = "img/"+name+extensions[index];
-}else{
-element.onerror = null;
-element.hidden = true;
-}
-};
-element.src = "img/"+name+extensions[index];
-}
-document.querySelectorAll(".dynamic-image").forEach(function(image){
-loadImage(image,image.dataset.image);
-});
-let menuBtn = document.getElementById("menuBtn");
-let links = document.getElementById("links");
-menuBtn.onclick = function(){
-links.classList.toggle("active");
-};
-document.querySelectorAll(".links a").forEach(function(link){
-link.onclick = function(){
-links.classList.remove("active");
-};
-});
-let backTop = document.getElementById("backTop");
-window.addEventListener("scroll",function(){
-backTop.classList.toggle("show",window.scrollY>500);
-});
-backTop.onclick = function(){
-window.scrollTo({top:0,behavior:reduced ? "auto" : "smooth"});
-};
-let modelObserver = new IntersectionObserver(function(entries){
-entries.forEach(function(entry){
-if(!entry.isIntersecting || reduced){
-entry.target.autoRotate = false;
-if(entry.target===mv){
-rotateBtn.innerText = "▷";
-}else{
-detailRotate.innerText = "▷";
-}
-}
-});
-},{threshold:0.1});
-modelObserver.observe(mv);
-modelObserver.observe(detailModel);
+let english = document.getElementById("english");
+let arabic = document.getElementById("arabic");
 let translations = [
-[".art-info h1","Mosque Pulpit","منبر المسجد"],
-[".art-info .sub","Art and Faith","منبر المسجد"],
-[".art-info .artifact-tag","✦ ISLAMIC ERA","✦ العصر الإسلامي"],
-[".about-section h2","About This Artifact","عن القطعة الأثرية"],
-[".story-content h2","THE STORY<br><span>BEHIND THE ARTIFACT</span>","القصة<br><span>وراء القطعة الأثرية</span>"],
-[".discover-heading h2","DISCOVER THE<br><span>HIDDEN DETAILS</span>","اكتشف<br><span>التفاصيل الخفية</span>"],
-["#view3dBtn","View in 3D ↗","عرض ثلاثي الأبعاد ↗"],
-["#storyBtn","Discover the Details →","اكتشف التفاصيل →"],
-["#discoverAR","Experience in AR →","جرب الواقع المعزز →"],
-["#discoverVR","Explore in VR","استكشف الواقع الافتراضي"]
+[".hero-small","Discover the story of Egypt","اكتشف قصة مصر"],
+[".hero h1","A JOURNEY<br><span>THROUGH TIME</span>","رحلة<br><span>عبر الزمن</span>"],
+[".hero-p","Journey through thousands of years of Egyptian history, where extraordinary civilizations, timeless treasures, and remarkable human stories come together.","رحلة عبر آلاف السنين من التاريخ المصري والحضارات العريقة والكنوز الخالدة."],
+[".hero-btns button:first-child","Explore the museum","استكشف المتحف"],
+[".hero-btns button:last-child","Discover our collections","اكتشف مجموعاتنا"],
+[".eras-text h2","EXPLORE<br><span>THE ERAS</span>","استكشف<br><span>العصور</span>"],
+[".arts-text h2","ICONIC PIECES<br>OF EGYPT","أشهر القطع<br>الأثرية المصرية"],
+[".years h2","5000+ YEARS OF HISTORY","أكثر من ٥٠٠٠ عام من التاريخ"],
+[".gallery h2","THE ROYAL<br>MUMMIES<br>HALL","قاعة<br>المومياوات<br>الملكية"],
+[".more h2","MORE THAN<br><span>A MUSEUM</span>","أكثر من<br><span>مجرد متحف</span>"]
 ];
-function changeLanguage(value){
-language = value;
-document.documentElement.lang = value;
+function changeLanguage(language){
 translations.forEach(function(item){
 let element = document.querySelector(item[0]);
-if(element){
-element.innerHTML = value === "ar" ? item[2] : item[1];
-}
+element.innerHTML = language === "ar" ? item[2] : item[1];
 });
-paintFav(favBtn.classList.contains("active"));
-let open = moreText.classList.contains("show");
-readBtn.innerText = value === "ar" ? (open ? "عرض أقل ⌃" : "اقرأ المزيد ⌄") : (open ? "Read Less ⌃" : "Read More ⌄");
-let item = detailData[selectedDetail];
-detailTitle.innerText = value === "ar" ? item.titleAr : item.title;
-detailText.innerText = value === "ar" ? item.textAr : item.text;
+document.documentElement.lang = language;
 }
-document.getElementById("english").onclick = function(){
+english.onclick = function(){
 changeLanguage("en");
 };
-document.getElementById("arabic").onclick = function(){
+arabic.onclick = function(){
 changeLanguage("ar");
 };
 </script>

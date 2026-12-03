@@ -43,16 +43,16 @@
 </header>
 <section class="art-page">
 <div class="thumbs">
-<button class="on angle-thumb" data-orbit="0deg 78deg auto">
-<model-viewer src="img/mosque_pulpit_minbar.glb" camera-orbit="0deg 78deg auto" interaction-prompt="none" loading="lazy"></model-viewer>
+<button type="button" class="angle-thumb on" data-orbit="0deg 78deg auto">
+<model-viewer src="img/mosque_pulpit_minbar.glb" camera-orbit="0deg 78deg auto" interaction-prompt="none" loading="lazy" aria-hidden="true"></model-viewer>
 <span>Front</span>
 </button>
-<button class="angle-thumb" data-orbit="90deg 78deg auto">
-<model-viewer src="img/mosque_pulpit_minbar.glb" camera-orbit="90deg 78deg auto" interaction-prompt="none" loading="lazy"></model-viewer>
+<button type="button" class="angle-thumb" data-orbit="90deg 78deg auto">
+<model-viewer src="img/mosque_pulpit_minbar.glb" camera-orbit="90deg 78deg auto" interaction-prompt="none" loading="lazy" aria-hidden="true"></model-viewer>
 <span>Side</span>
 </button>
-<button class="angle-thumb" data-orbit="180deg 78deg auto">
-<model-viewer src="img/mosque_pulpit_minbar.glb" camera-orbit="180deg 78deg auto" interaction-prompt="none" loading="lazy"></model-viewer>
+<button type="button" class="angle-thumb" data-orbit="180deg 78deg auto">
+<model-viewer src="img/mosque_pulpit_minbar.glb" camera-orbit="180deg 78deg auto" interaction-prompt="none" loading="lazy" aria-hidden="true"></model-viewer>
 <span>Back</span>
 </button>
 </div>
@@ -85,6 +85,8 @@ loading="eager"
 reveal="auto"
 disable-pan
 ar
+ar-placement="floor"
+ar-scale="auto"
 ar-modes="webxr scene-viewer quick-look">
 <button slot="ar-button" hidden></button>
 </model-viewer>
@@ -226,6 +228,8 @@ shadow-softness="1"
 exposure="1.05"
 interaction-prompt="none"
 ar
+ar-placement="floor"
+ar-scale="auto"
 ar-modes="webxr scene-viewer quick-look"
 touch-action="pan-y"
 loading="lazy">
@@ -295,6 +299,8 @@ field-of-view="28deg"
 shadow-intensity="1"
 exposure="1.05"
 ar
+ar-placement="floor"
+ar-scale="auto"
 ar-modes="webxr scene-viewer quick-look">
 </model-viewer>
 </div>

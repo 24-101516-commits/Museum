@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Coptic Niche of Bawit | NMEC</title>
+<title>Coptic Niche from Bawit | NMEC</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -43,9 +43,18 @@
 </header>
 <section class="art-page">
 <div class="thumbs">
-<button class="angle-thumb on" data-orbit="0deg 78deg auto"><span>Front</span></button>
-<button class="angle-thumb" data-orbit="90deg 78deg auto"><span>Side</span></button>
-<button class="angle-thumb" data-orbit="200deg 78deg auto"><span>Back</span></button>
+<button type="button" class="angle-thumb on" data-orbit="0deg 78deg auto">
+<model-viewer src="img/nicho_de_bawit_en_el_monasterio_de_san_apolo.glb" camera-orbit="0deg 78deg auto" interaction-prompt="none" loading="lazy" aria-hidden="true"></model-viewer>
+<span>Front</span>
+</button>
+<button type="button" class="angle-thumb" data-orbit="90deg 78deg auto">
+<model-viewer src="img/nicho_de_bawit_en_el_monasterio_de_san_apolo.glb" camera-orbit="90deg 78deg auto" interaction-prompt="none" loading="lazy" aria-hidden="true"></model-viewer>
+<span>Side</span>
+</button>
+<button type="button" class="angle-thumb" data-orbit="180deg 78deg auto">
+<model-viewer src="img/nicho_de_bawit_en_el_monasterio_de_san_apolo.glb" camera-orbit="180deg 78deg auto" interaction-prompt="none" loading="lazy" aria-hidden="true"></model-viewer>
+<span>Back</span>
+</button>
 </div>
 <div class="art-arch">
 <div class="sparks"></div>
@@ -58,11 +67,11 @@
 <div class="model-wrap">
 <model-viewer id="mainModel"
 src="img/nicho_de_bawit_en_el_monasterio_de_san_apolo.glb"
-alt="3D model of the Coptic Niche of Bawit"
+alt="Coptic Niche from Bawit"
 camera-controls
 auto-rotate
 auto-rotate-delay="1200"
-rotation-per-second="20deg"
+rotation-per-second="18deg"
 camera-orbit="0deg 78deg auto"
 field-of-view="28deg"
 min-field-of-view="18deg"
@@ -81,7 +90,7 @@ ar-scale="auto"
 ar-modes="webxr scene-viewer quick-look">
 <button slot="ar-button" hidden></button>
 </model-viewer>
-<p id="fallbackImg" class="fallback-img" style="display:none">Unable to load the 3D model. Please reload the page.</p>
+<p id="fallbackImg" class="fallback-img" hidden>Unable to load the 3D model. Please reload the page.</p>
 </div>
 </div>
 <div class="hint"><span>↻</span> 360°</div>
@@ -98,31 +107,31 @@ ar-modes="webxr scene-viewer quick-look">
 <a class="next" href="artifacts.html">Collection ›</a>
 </div>
 <div class="art-info">
-<span class="artifact-tag">✦ COPTIC ERA</span>
-<h1>Coptic Niche of Bawit</h1>
-<p class="sub">Faith and Heritage</p>
+<span class="artifact-tag">✦ COPTIC EGYPT</span>
+<h1>Coptic Niche<br>from Bawit</h1>
+<p class="sub">A Timeless Expression of Faith</p>
 <div class="line"></div>
-<p class="info-p">An architectural niche associated with the monastery of Bawit, reflecting Coptic artistic traditions.</p>
+<p class="info-p">A Coptic architectural niche associated with the Monastery of Saint Apollo at Bawit, reflecting the religious traditions and artistic heritage of Christian Egypt.</p>
 <div class="facts">
 <div class="fact">
 <span class="fact-icon">♛</span>
 <strong>PERIOD</strong>
-<p>Coptic period</p>
+<p>Coptic Period</p>
 </div>
 <div class="fact">
 <span class="fact-icon">◇</span>
-<strong>MATERIAL</strong>
-<p>Stone</p>
+<strong>TYPE</strong>
+<p>Architectural Niche</p>
 </div>
 <div class="fact">
 <span class="fact-icon">↕</span>
-<strong>ERA</strong>
-<p>Coptic Egypt</p>
+<strong>STYLE</strong>
+<p>Coptic Art</p>
 </div>
 <div class="fact">
 <span class="fact-icon">▦</span>
 <strong>ORIGIN</strong>
-<p>Coptic Egypt</p>
+<p>Bawit, Egypt</p>
 </div>
 </div>
 <div class="btns">
@@ -132,7 +141,7 @@ ar-modes="webxr scene-viewer quick-look">
 <div class="about-section">
 <h2>About This Artifact</h2>
 <div class="line"></div>
-<p class="about-p">The niche illustrates the role of architectural decoration in Coptic religious spaces.<span id="moreText"> Explore the object from different angles to observe its form and craftsmanship.</span></p>
+<p class="about-p">The Monastery of Saint Apollo at Bawit was an important center of Coptic monastic life in Egypt. Its architectural remains reveal the relationship between art, faith and religious traditions.<span id="moreText" hidden> Coptic architectural decorations often combined symbolic imagery with distinctive patterns, reflecting the cultural and spiritual identity of Christian communities in Egypt.</span></p>
 <button class="read" id="readBtn">Read More ⌄</button>
 </div>
 <div class="xr-buttons">
@@ -140,7 +149,7 @@ ar-modes="webxr scene-viewer quick-look">
 <svg width="20" height="20" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5">
 <path d="M3 12V3H12M20 3H29V12M29 20V29H20M12 29H3V20M16 8L23 12V20L16 24L9 20V12L16 8Z"/>
 </svg>
-View in AR
+<span>View in AR</span>
 </button>
 <button class="btn outline" id="vrBtn">
 <svg width="24" height="20" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -149,34 +158,45 @@ View in AR
 <circle cx="22" cy="12" r="4"/>
 <path d="M14 12H18"/>
 </svg>
-Explore in VR
+<span>Explore in VR</span>
 </button>
 </div>
 </div>
 </section>
 <section class="artifact-story" id="story">
 <div class="story-background">
-<img class="dynamic-image" data-image="Gilded Egyptian Sarcophagus in Museum Light" alt="">
+<img class="dynamic-image" data-image="Ancient Egyptian Limestone Relief with Hieroglyphs" alt="">
 </div>
 <div class="story-picture scroll-reveal">
 <div class="story-circle"></div>
-<model-viewer src="img/nicho_de_bawit_en_el_monasterio_de_san_apolo.glb" alt="Coptic Niche of Bawit" camera-orbit="35deg 80deg auto" loading="lazy" interaction-prompt="none"></model-viewer>
+<model-viewer id="storyModel"
+src="img/nicho_de_bawit_en_el_monasterio_de_san_apolo.glb"
+alt="Coptic Niche from Bawit"
+camera-orbit="35deg 80deg auto"
+field-of-view="30deg"
+auto-rotate
+rotation-per-second="8deg"
+shadow-intensity="1"
+exposure="1.05"
+interaction-prompt="none"
+loading="lazy">
+</model-viewer>
 <span class="story-number">05</span>
 <div class="story-decoration">✦</div>
 </div>
 <div class="story-content scroll-reveal">
 <p class="tag">BEHIND THE ARTIFACT</p>
-<h2>THE STORY<br><span>BEHIND THE ARTIFACT</span></h2>
+<h2>THE LEGACY<br><span>OF COPTIC ART</span></h2>
 <div class="line"></div>
-<p>An architectural niche associated with the monastery of Bawit, reflecting Coptic artistic traditions.</p>
-<p>The niche illustrates the role of architectural decoration in Coptic religious spaces.</p>
+<p>Coptic art represents an important chapter in the history of Egyptian civilization. It reflects the development of Christian artistic traditions through architecture, religious imagery and decorative craftsmanship.</p>
+<p>The monastery at Bawit preserves evidence of the spiritual and artistic life of Coptic communities in Egypt.</p>
 <div class="story-facts">
 <div>
-<h3>Stone</h3>
-<p>Material</p>
+<h3 class="animated-number" data-number="3">3</h3>
+<p>Details to Explore</p>
 </div>
 <div>
-<h3>Coptic Egypt</h3>
+<h3>Coptic</h3>
 <p>Historical Period</p>
 </div>
 </div>
@@ -186,8 +206,8 @@ Explore in VR
 <section class="artifact-discover" id="discover">
 <div class="discover-heading scroll-reveal">
 <p class="tag">A CLOSER LOOK</p>
-<h2>DISCOVER THE<br><span>HIDDEN DETAILS</span></h2>
-<p>Explore the artistic details and symbolism behind this remarkable artifact.</p>
+<h2>DISCOVER THE<br><span>COPTIC DETAILS</span></h2>
+<p>Explore the architectural forms, religious symbolism and artistic traditions of Coptic Egypt.</p>
 </div>
 <div class="discover-content">
 <div class="discover-model scroll-reveal">
@@ -195,7 +215,7 @@ Explore in VR
 <div class="discover-light"></div>
 <model-viewer id="detailModel"
 src="img/nicho_de_bawit_en_el_monasterio_de_san_apolo.glb"
-alt="Interactive Coptic Niche of Bawit"
+alt="Interactive Coptic Niche"
 camera-controls
 auto-rotate
 rotation-per-second="12deg"
@@ -227,30 +247,30 @@ loading="lazy">
 <button class="discover-option active" data-detail="0">
 <span>01</span>
 <div>
-<h3>Front View</h3>
-<p>Observe the overall form from the front.</p>
+<h3>Religious Symbolism</h3>
+<p>Discover the relationship between art and faith.</p>
 </div>
 <span>→</span>
 </button>
 <button class="discover-option" data-detail="1">
 <span>02</span>
 <div>
-<h3>Side View</h3>
-<p>Explore the profile and carved details.</p>
+<h3>Architectural Details</h3>
+<p>Explore the structure of the niche.</p>
 </div>
 <span>→</span>
 </button>
 <button class="discover-option" data-detail="2">
 <span>03</span>
 <div>
-<h3>Back View</h3>
-<p>Examine the object from another angle.</p>
+<h3>Coptic Craftsmanship</h3>
+<p>Examine the artifact from different angles.</p>
 </div>
 <span>→</span>
 </button>
 <div class="discover-description">
-<h3 id="discoverTitle">Front View</h3>
-<p id="discoverText">Observe the overall form from the front.</p>
+<h3 id="discoverTitle">Religious Symbolism</h3>
+<p id="discoverText">Coptic religious art reflects the spiritual traditions of Christian communities in Egypt.</p>
 </div>
 <div class="experience-buttons">
 <button class="btn grad" id="discoverAR">Experience in AR →</button>
@@ -261,7 +281,7 @@ loading="lazy">
 <div class="discover-bottom scroll-reveal">
 <a href="card4.html">‹ Previous Artifact</a>
 <span>05 / 05</span>
-<a href="artifacts.html">Collection Artifact →</a>
+<a href="artifacts.html">Back to Collection →</a>
 </div>
 </section>
 <div class="model-overlay" id="modelOverlay">
@@ -271,7 +291,7 @@ loading="lazy">
 <p>Drag to rotate · Scroll to zoom · View in AR</p>
 <model-viewer id="bigModel"
 data-src="img/nicho_de_bawit_en_el_monasterio_de_san_apolo.glb"
-alt="Coptic Niche of Bawit"
+alt="Coptic Niche from Bawit"
 camera-controls
 auto-rotate
 camera-orbit="0deg 78deg auto"
@@ -322,9 +342,20 @@ ar-modes="webxr scene-viewer quick-look">
 <div class="footer-col">
 <h4>Follow Us</h4>
 <div class="social">
-<span onclick="window.open('https://www.instagram.com/nmecmuseum/','_blank')">◎</span>
-<span onclick="window.open('https://www.facebook.com/NMECmuseum/','_blank')">f</span>
-<span onclick="window.open('https://www.youtube.com/results?search_query=NMEC+Museum','_blank')">▷</span>
+<a href="https://www.instagram.com/nmecmuseum/" target="_blank" rel="noopener" aria-label="Instagram">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+<rect x="3" y="3" width="18" height="18" rx="5"/>
+<circle cx="12" cy="12" r="4"/>
+<circle cx="17.5" cy="6.5" r="1"/>
+</svg>
+</a>
+<a href="https://www.facebook.com/NMECmuseum/" target="_blank" rel="noopener" aria-label="Facebook">f</a>
+<a href="https://www.youtube.com/results?search_query=NMEC+Museum" target="_blank" rel="noopener" aria-label="YouTube">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+<rect x="2" y="5" width="20" height="14" rx="4"/>
+<path d="M10 9L16 12L10 15Z"/>
+</svg>
+</a>
 </div>
 </div>
 <div class="footer-bottom">
@@ -334,121 +365,113 @@ ar-modes="webxr scene-viewer quick-look">
 </footer>
 <button class="back-top" id="backTop" aria-label="Back to top">↑</button>
 <script>
-let body = document.body;
-let id = body.dataset.id;
-let arch = document.querySelector(".art-arch");
-let stage = document.querySelector(".stage");
-let mv = document.getElementById("mainModel");
-let fallback = document.getElementById("fallbackImg");
-let hint = document.querySelector(".hint");
-let thumbs = document.querySelectorAll(".thumbs [data-orbit]");
-let modelFailed = false;
+let body=document.body;
+let id=body.dataset.id;
+let arch=document.querySelector(".art-arch");
+let stage=document.querySelector(".stage");
+let mv=document.getElementById("mainModel");
+let fallback=document.getElementById("fallbackImg");
+let hint=document.querySelector(".hint");
+let thumbs=document.querySelectorAll(".angle-thumb");
+let reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let modelFailed=false;
 let resumeTimer;
-let reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-let sparks = document.querySelector(".sparks");
+let sparks=document.querySelector(".sparks");
 if(!reduced){
 for(let i=0;i<18;i++){
-let spark = document.createElement("span");
-let size = 3+Math.random()*6;
-spark.className = "spark";
-spark.style.width = size+"px";
-spark.style.height = size+"px";
-spark.style.left = (10+Math.random()*80)+"%";
+let spark=document.createElement("span");
+let size=3+Math.random()*6;
+spark.className="spark";
+spark.style.width=size+"px";
+spark.style.height=size+"px";
+spark.style.left=(10+Math.random()*80)+"%";
 spark.style.setProperty("--dx",(Math.random()*6-3)+"vw");
-spark.style.animationDuration = (6+Math.random()*6)+"s";
-spark.style.animationDelay = (Math.random()*8)+"s";
+spark.style.animationDuration=(6+Math.random()*6)+"s";
+spark.style.animationDelay=(Math.random()*8)+"s";
 sparks.appendChild(spark);
 }
-}else{
-mv.removeAttribute("auto-rotate");
 }
 mv.addEventListener("error",function(){
-modelFailed = true;
-mv.style.display = "none";
-fallback.style.display = "block";
+modelFailed=true;
+mv.style.display="none";
+fallback.hidden=false;
 hint.classList.add("gone");
 });
 mv.addEventListener("camera-change",function(e){
-if(e.detail && e.detail.source === "user-interaction"){
+if(e.detail&&e.detail.source==="user-interaction"){
 hint.classList.add("gone");
 }
 });
-let rotateBtn = document.getElementById("rotateBtn");
+let rotateBtn=document.getElementById("rotateBtn");
 thumbs.forEach(function(t){
-t.onclick = function(){
+t.onclick=function(){
 thumbs.forEach(function(x){
 x.classList.remove("on");
 });
 t.classList.add("on");
 if(!modelFailed){
-mv.autoRotate = false;
-rotateBtn.innerText = "▷";
-mv.cameraOrbit = t.dataset.orbit;
+mv.autoRotate=false;
+rotateBtn.innerText="▷";
+mv.cameraOrbit=t.dataset.orbit;
 clearTimeout(resumeTimer);
 if(!reduced){
-resumeTimer = setTimeout(function(){
-mv.autoRotate = true;
-rotateBtn.innerText = "Ⅱ";
+resumeTimer=setTimeout(function(){
+mv.autoRotate=true;
+rotateBtn.innerText="Ⅱ";
 },5000);
 }
-}else{
-fallback.style.opacity = 0;
-setTimeout(function(){
-if(t.src) fallback.src = t.src;
-fallback.style.opacity = 1;
-},220);
 }
 };
 });
 if(!reduced){
 arch.addEventListener("pointermove",function(e){
-if(e.pointerType === "touch"){
+if(e.pointerType==="touch"){
 return;
 }
-let r = arch.getBoundingClientRect();
-let px = (e.clientX-r.left)/r.width-0.5;
-let py = (e.clientY-r.top)/r.height-0.5;
-stage.style.transform = "rotateY("+(px*8)+"deg) rotateX("+(-py*5)+"deg)";
+let r=arch.getBoundingClientRect();
+let px=(e.clientX-r.left)/r.width-0.5;
+let py=(e.clientY-r.top)/r.height-0.5;
+stage.style.transform="rotateY("+(px*8)+"deg) rotateX("+(-py*5)+"deg)";
 arch.style.setProperty("--mouse-x",(px+0.5)*100+"%");
 arch.style.setProperty("--mouse-y",(py+0.5)*100+"%");
 });
 arch.addEventListener("pointerleave",function(){
-stage.style.transform = "";
+stage.style.transform="";
 });
 }
-rotateBtn.onclick = function(){
+rotateBtn.onclick=function(){
 clearTimeout(resumeTimer);
-mv.autoRotate = !mv.autoRotate;
-rotateBtn.innerText = mv.autoRotate ? "Ⅱ" : "▷";
+mv.autoRotate=!mv.autoRotate;
+rotateBtn.innerText=mv.autoRotate?"Ⅱ":"▷";
 };
-let zoom = 28;
-document.getElementById("resetBtn").onclick = function(){
+let zoom=28;
+document.getElementById("resetBtn").onclick=function(){
 clearTimeout(resumeTimer);
-zoom = 28;
-mv.cameraOrbit = "0deg 78deg auto";
-mv.fieldOfView = "28deg";
+zoom=28;
+mv.cameraOrbit="0deg 78deg auto";
+mv.fieldOfView="28deg";
 if(mv.loaded){
 mv.resetTurntableRotation();
 mv.jumpCameraToGoal();
 }
 };
-document.getElementById("zoomIn").onclick = function(){
-zoom = Math.max(18,zoom-3);
-mv.fieldOfView = zoom+"deg";
+document.getElementById("zoomIn").onclick=function(){
+zoom=Math.max(18,zoom-3);
+mv.fieldOfView=zoom+"deg";
 };
-document.getElementById("zoomOut").onclick = function(){
-zoom = Math.min(40,zoom+3);
-mv.fieldOfView = zoom+"deg";
+document.getElementById("zoomOut").onclick=function(){
+zoom=Math.min(40,zoom+3);
+mv.fieldOfView=zoom+"deg";
 };
-let favBtn = document.getElementById("favBtn");
-let favKey = "nmec-fav-"+id;
-let language = "en";
+let favBtn=document.getElementById("favBtn");
+let favKey="nmec-fav-"+id;
+let language="en";
 function paintFav(value){
 favBtn.classList.toggle("active",value);
-if(language === "ar"){
-favBtn.innerText = value ? "♥ تمت الإضافة للمفضلة" : "♡ أضف للمفضلة";
+if(language==="ar"){
+favBtn.innerText=value?"♥ تمت الإضافة للمفضلة":"♡ أضف للمفضلة";
 }else{
-favBtn.innerText = value ? "♥ Added to Favorites" : "♡ Add to Favorites";
+favBtn.innerText=value?"♥ Added to Favorites":"♡ Add to Favorites";
 }
 }
 try{
@@ -456,35 +479,36 @@ paintFav(localStorage.getItem(favKey)==="1");
 }catch(e){
 paintFav(false);
 }
-favBtn.onclick = function(){
-let value = !favBtn.classList.contains("active");
+favBtn.onclick=function(){
+let value=!favBtn.classList.contains("active");
 paintFav(value);
 try{
-localStorage.setItem(favKey,value ? "1" : "0");
+localStorage.setItem(favKey,value?"1":"0");
 }catch(e){}
 favBtn.classList.remove("pop");
 void favBtn.offsetWidth;
 favBtn.classList.add("pop");
 };
-let readBtn = document.getElementById("readBtn");
-let moreText = document.getElementById("moreText");
-readBtn.onclick = function(){
-let open = moreText.classList.toggle("show");
-if(language === "ar"){
-readBtn.innerText = open ? "عرض أقل ⌃" : "اقرأ المزيد ⌄";
+let readBtn=document.getElementById("readBtn");
+let moreText=document.getElementById("moreText");
+readBtn.onclick=function(){
+let open=moreText.classList.toggle("show");
+moreText.hidden=!open;
+if(language==="ar"){
+readBtn.innerText=open?"عرض أقل ⌃":"اقرأ المزيد ⌄";
 }else{
-readBtn.innerText = open ? "Read Less ⌃" : "Read More ⌄";
+readBtn.innerText=open?"Read Less ⌃":"Read More ⌄";
 }
 };
-let overlay = document.getElementById("modelOverlay");
-let big = document.getElementById("bigModel");
-let openBtn = document.getElementById("view3dBtn");
-let closeBtn = document.getElementById("closeModel");
+let overlay=document.getElementById("modelOverlay");
+let big=document.getElementById("bigModel");
+let openBtn=document.getElementById("view3dBtn");
+let closeBtn=document.getElementById("closeModel");
 function openOverlay(){
 if(!big.getAttribute("src")){
 big.setAttribute("src",big.dataset.src);
 }
-big.autoRotate = !reduced;
+big.autoRotate=!reduced;
 overlay.classList.add("open");
 body.classList.add("noscroll");
 closeBtn.focus();
@@ -492,138 +516,138 @@ closeBtn.focus();
 function closeOverlay(){
 overlay.classList.remove("open");
 body.classList.remove("noscroll");
-big.autoRotate = false;
+big.autoRotate=false;
 openBtn.focus();
 }
-openBtn.onclick = openOverlay;
-closeBtn.onclick = closeOverlay;
-overlay.onclick = function(e){
-if(e.target === overlay){
+openBtn.onclick=openOverlay;
+closeBtn.onclick=closeOverlay;
+overlay.onclick=function(e){
+if(e.target===overlay){
 closeOverlay();
 }
 };
 document.addEventListener("keydown",function(e){
-if(e.key === "Escape" && overlay.classList.contains("open")){
+if(e.key==="Escape"&&overlay.classList.contains("open")){
 closeOverlay();
 }
 });
-let infoBox = document.getElementById("infoBox");
+let infoBox=document.getElementById("infoBox");
 function showInfo(title,text){
-document.getElementById("infoTitle").innerText = title;
-document.getElementById("infoText").innerText = text;
+document.getElementById("infoTitle").innerText=title;
+document.getElementById("infoText").innerText=text;
 infoBox.showModal();
 }
-document.getElementById("closeInfo").onclick = function(){
+document.getElementById("closeInfo").onclick=function(){
 infoBox.close();
 };
-document.getElementById("doneInfo").onclick = function(){
+document.getElementById("doneInfo").onclick=function(){
 infoBox.close();
 };
 async function openAR(model){
-if(typeof model.activateAR === "function" && model.canActivateAR){
+if(model.canActivateAR){
 try{
 await model.activateAR();
 }catch(e){
-showInfo("AR Experience","AR could not start. Check camera permissions and make sure the 3D model has loaded.");
+showInfo("AR Experience","Please check your device and camera permissions.");
 }
 }else{
 showInfo("View in Your Space","Open this website using HTTPS on a compatible mobile or tablet device to experience augmented reality.");
 }
 }
-document.getElementById("arBtn").onclick = function(){
+document.getElementById("arBtn").onclick=function(){
 openAR(mv);
 };
-document.getElementById("vrBtn").onclick = function(){
-location.href = "vr.html?id=5";
+document.getElementById("vrBtn").onclick=function(){
+location.href="vr.html?id=5";
 };
-document.getElementById("storyBtn").onclick = function(){
-document.getElementById("discover").scrollIntoView({behavior:reduced ? "auto" : "smooth"});
+document.getElementById("storyBtn").onclick=function(){
+document.getElementById("discover").scrollIntoView({behavior:reduced?"auto":"smooth"});
 };
-let detailModel = document.getElementById("detailModel");
-let detailOptions = document.querySelectorAll(".discover-option");
-let detailTitle = document.getElementById("discoverTitle");
-let detailText = document.getElementById("discoverText");
-let detailZoom = 28;
-let detailData = [
+let detailModel=document.getElementById("detailModel");
+let detailOptions=document.querySelectorAll(".discover-option");
+let detailTitle=document.getElementById("discoverTitle");
+let detailText=document.getElementById("discoverText");
+let detailZoom=28;
+let detailData=[
 {
-title:"Front View",
-titleAr:"الواجهة الأمامية",
-text:"Observe the overall form from the front.",
-textAr:"شاهد الشكل العام من الأمام.",
+title:"Religious Symbolism",
+titleAr:"الرموز الدينية",
+text:"Coptic religious art reflects the spiritual traditions of Christian communities in Egypt.",
+textAr:"يعكس الفن القبطي الديني التقاليد الروحية للمجتمعات المسيحية في مصر.",
 orbit:"0deg 70deg auto",
 zoom:20
 },
 {
-title:"Side View",
-titleAr:"الجانب",
-text:"Explore the profile and carved details.",
-textAr:"استكشف التفاصيل من الجانب.",
+title:"Architectural Details",
+titleAr:"التفاصيل المعمارية",
+text:"Architectural niches formed part of the artistic and religious spaces of Coptic monasteries.",
+textAr:"شكلت الحنيات المعمارية جزءاً من المساحات الفنية والدينية في الأديرة القبطية.",
 orbit:"90deg 85deg auto",
 zoom:24
 },
 {
-title:"Back View",
-titleAr:"الخلف",
-text:"Examine the object from another angle.",
-textAr:"شاهد القطعة من زاوية أخرى.",
-orbit:"200deg 78deg auto",
+title:"Coptic Craftsmanship",
+titleAr:"الحرفية القبطية",
+text:"Explore the forms and decorative details of the artifact from different perspectives.",
+textAr:"استكشف الأشكال والتفاصيل الزخرفية للقطعة الأثرية من زوايا مختلفة.",
+orbit:"180deg 78deg auto",
 zoom:28
 }
 ];
-let detailRotate = document.getElementById("detailRotate");
-let selectedDetail = 0;
+let detailRotate=document.getElementById("detailRotate");
+let selectedDetail=0;
 function showDetail(index){
-selectedDetail = index;
-let item = detailData[index];
+selectedDetail=index;
+let item=detailData[index];
 detailOptions.forEach(function(option){
 option.classList.toggle("active",Number(option.dataset.detail)===index);
 });
-detailModel.autoRotate = false;
-detailRotate.innerText = "▷";
-detailModel.cameraOrbit = item.orbit;
-detailZoom = item.zoom;
-detailModel.fieldOfView = detailZoom+"deg";
-detailTitle.innerText = language === "ar" ? item.titleAr : item.title;
-detailText.innerText = language === "ar" ? item.textAr : item.text;
-let description = document.querySelector(".discover-description");
+detailModel.autoRotate=false;
+detailRotate.innerText="▷";
+detailModel.cameraOrbit=item.orbit;
+detailZoom=item.zoom;
+detailModel.fieldOfView=detailZoom+"deg";
+detailTitle.innerText=language==="ar"?item.titleAr:item.title;
+detailText.innerText=language==="ar"?item.textAr:item.text;
+let description=document.querySelector(".discover-description");
 description.classList.remove("change");
 void description.offsetWidth;
 description.classList.add("change");
 }
 detailOptions.forEach(function(option){
-option.onclick = function(){
+option.onclick=function(){
 showDetail(Number(option.dataset.detail));
 };
 });
-detailRotate.onclick = function(){
-detailModel.autoRotate = !detailModel.autoRotate;
-detailRotate.innerText = detailModel.autoRotate ? "Ⅱ" : "▷";
+detailRotate.onclick=function(){
+detailModel.autoRotate=!detailModel.autoRotate;
+detailRotate.innerText=detailModel.autoRotate?"Ⅱ":"▷";
 };
-document.getElementById("detailReset").onclick = function(){
-detailZoom = 28;
-detailModel.cameraOrbit = "0deg 78deg auto";
-detailModel.fieldOfView = "28deg";
+document.getElementById("detailReset").onclick=function(){
+detailZoom=28;
+detailModel.cameraOrbit="0deg 78deg auto";
+detailModel.fieldOfView="28deg";
 if(detailModel.loaded){
 detailModel.resetTurntableRotation();
 detailModel.jumpCameraToGoal();
 }
 };
-document.getElementById("detailPlus").onclick = function(){
-detailZoom = Math.max(15,detailZoom-3);
-detailModel.fieldOfView = detailZoom+"deg";
+document.getElementById("detailPlus").onclick=function(){
+detailZoom=Math.max(15,detailZoom-3);
+detailModel.fieldOfView=detailZoom+"deg";
 };
-document.getElementById("detailMinus").onclick = function(){
-detailZoom = Math.min(45,detailZoom+3);
-detailModel.fieldOfView = detailZoom+"deg";
+document.getElementById("detailMinus").onclick=function(){
+detailZoom=Math.min(45,detailZoom+3);
+detailModel.fieldOfView=detailZoom+"deg";
 };
-document.getElementById("discoverAR").onclick = function(){
+document.getElementById("discoverAR").onclick=function(){
 openAR(detailModel);
 };
-document.getElementById("discoverVR").onclick = function(){
-location.href = "vr.html?id=5";
+document.getElementById("discoverVR").onclick=function(){
+location.href="vr.html?id=5";
 };
-let revealItems = document.querySelectorAll(".scroll-reveal");
-let observer = new IntersectionObserver(function(entries){
+let revealItems=document.querySelectorAll(".scroll-reveal");
+let observer=new IntersectionObserver(function(entries){
 entries.forEach(function(entry){
 if(entry.isIntersecting){
 entry.target.classList.add("visible");
@@ -634,23 +658,23 @@ observer.unobserve(entry.target);
 revealItems.forEach(function(item){
 observer.observe(item);
 });
-let numbers = document.querySelectorAll(".animated-number");
-let numberObserver = new IntersectionObserver(function(entries){
+let numbers=document.querySelectorAll(".animated-number");
+let numberObserver=new IntersectionObserver(function(entries){
 entries.forEach(function(entry){
 if(entry.isIntersecting){
-let number = entry.target;
-let end = Number(number.dataset.number);
-let current = 0;
+let number=entry.target;
+let end=Number(number.dataset.number);
+let current=0;
 if(reduced){
-number.innerText = "0"+end;
+number.innerText=end;
 }else{
-let timer = setInterval(function(){
+let timer=setInterval(function(){
 current++;
-number.innerText = current<10 ? "0"+current : current;
+number.innerText=current<10?"0"+current:current;
 if(current>=end){
 clearInterval(timer);
 }
-},180);
+},200);
 }
 numberObserver.unobserve(number);
 }
@@ -659,102 +683,135 @@ numberObserver.unobserve(number);
 numbers.forEach(function(number){
 numberObserver.observe(number);
 });
-let story = document.querySelector(".artifact-story");
-let storyPicture = document.querySelector(".story-picture img, .story-picture model-viewer");
-let storyBg = document.querySelector(".story-background");
+let story=document.querySelector(".artifact-story");
+let storyModel=document.getElementById("storyModel");
+let storyBg=document.querySelector(".story-background");
 window.addEventListener("scroll",function(){
 if(reduced){
 return;
 }
-let rect = story.getBoundingClientRect();
-if(rect.top<window.innerHeight && rect.bottom>0){
-let move = (window.innerHeight/2-rect.top-rect.height/2)*0.07;
-if(storyPicture) storyPicture.style.transform = "translateY("+move+"px)";
-storyBg.style.transform = "translateY("+(move*0.5)+"px)";
+let rect=story.getBoundingClientRect();
+if(rect.top<window.innerHeight&&rect.bottom>0){
+let move=(window.innerHeight/2-rect.top-rect.height/2)*0.07;
+storyModel.style.transform="translateY("+move+"px)";
+storyBg.style.transform="translateY("+(move*0.5)+"px)";
 }
 },{passive:true});
 function loadImage(element,name){
-let extensions = [".png",".jpg",".jpeg",".webp",".jfif"];
-let index = 0;
-element.onerror = function(){
+let extensions=[".png",".jpg",".jpeg",".webp",".jfif"];
+let index=0;
+element.onerror=function(){
 index++;
 if(index<extensions.length){
-element.src = "img/"+name+extensions[index];
+element.src="img/"+name+extensions[index];
 }else{
-element.onerror = null;
-element.hidden = true;
+element.onerror=null;
+element.hidden=true;
 }
 };
-element.src = "img/"+name+extensions[index];
+element.src="img/"+name+extensions[index];
 }
 document.querySelectorAll(".dynamic-image").forEach(function(image){
 loadImage(image,image.dataset.image);
 });
-let menuBtn = document.getElementById("menuBtn");
-let links = document.getElementById("links");
-menuBtn.onclick = function(){
+let menuBtn=document.getElementById("menuBtn");
+let links=document.getElementById("links");
+menuBtn.onclick=function(){
 links.classList.toggle("active");
 };
 document.querySelectorAll(".links a").forEach(function(link){
-link.onclick = function(){
+link.onclick=function(){
 links.classList.remove("active");
 };
 });
-let backTop = document.getElementById("backTop");
+let backTop=document.getElementById("backTop");
 window.addEventListener("scroll",function(){
 backTop.classList.toggle("show",window.scrollY>500);
 });
-backTop.onclick = function(){
-window.scrollTo({top:0,behavior:reduced ? "auto" : "smooth"});
+backTop.onclick=function(){
+window.scrollTo({top:0,behavior:reduced?"auto":"smooth"});
 };
-let modelObserver = new IntersectionObserver(function(entries){
+let modelObserver=new IntersectionObserver(function(entries){
 entries.forEach(function(entry){
-if(!entry.isIntersecting || reduced){
-entry.target.autoRotate = false;
+if(!entry.isIntersecting||reduced){
+entry.target.autoRotate=false;
 if(entry.target===mv){
-rotateBtn.innerText = "▷";
-}else{
-detailRotate.innerText = "▷";
+clearTimeout(resumeTimer);
+rotateBtn.innerText="▷";
 }
+if(entry.target===detailModel){
+detailRotate.innerText="▷";
+}
+}else if(entry.target===storyModel){
+storyModel.autoRotate=true;
 }
 });
 },{threshold:0.1});
 modelObserver.observe(mv);
 modelObserver.observe(detailModel);
-let translations = [
-[".art-info h1","Coptic Niche of Bawit","طاق باويط القبطي"],
-[".art-info .sub","Faith and Heritage","طاق باويط القبطي"],
-[".art-info .artifact-tag","✦ COPTIC ERA","✦ العصر القبطي"],
+modelObserver.observe(storyModel);
+if(reduced){
+mv.removeAttribute("auto-rotate");
+detailModel.removeAttribute("auto-rotate");
+storyModel.removeAttribute("auto-rotate");
+rotateBtn.innerText="▷";
+detailRotate.innerText="▷";
+}
+let translations=[
+[".art-info h1","Coptic Niche<br>from Bawit","حنية قبطية<br>من باويط"],
+[".art-info .sub","A Timeless Expression of Faith","تعبير خالد عن الإيمان"],
+[".art-info .artifact-tag","✦ COPTIC EGYPT","✦ مصر القبطية"],
+[".art-info .info-p","A Coptic architectural niche associated with the Monastery of Saint Apollo at Bawit, reflecting the religious traditions and artistic heritage of Christian Egypt.","حنية معمارية قبطية مرتبطة بدير القديس أبولو في باويط، وتعكس التقاليد الدينية والتراث الفني لمصر القبطية."],
 [".about-section h2","About This Artifact","عن القطعة الأثرية"],
-[".story-content h2","THE STORY<br><span>BEHIND THE ARTIFACT</span>","القصة<br><span>وراء القطعة الأثرية</span>"],
-[".discover-heading h2","DISCOVER THE<br><span>HIDDEN DETAILS</span>","اكتشف<br><span>التفاصيل الخفية</span>"],
+[".story-content h2","THE LEGACY<br><span>OF COPTIC ART</span>","إرث<br><span>الفن القبطي</span>"],
+[".discover-heading h2","DISCOVER THE<br><span>COPTIC DETAILS</span>","اكتشف<br><span>التفاصيل القبطية</span>"],
 ["#view3dBtn","View in 3D ↗","عرض ثلاثي الأبعاد ↗"],
 ["#storyBtn","Discover the Details →","اكتشف التفاصيل →"],
 ["#discoverAR","Experience in AR →","جرب الواقع المعزز →"],
-["#discoverVR","Explore in VR","استكشف الواقع الافتراضي"]
+["#discoverVR","Explore in VR","استكشف الواقع الافتراضي"],
+["#arBtn span","View in AR","عرض بالواقع المعزز"],
+["#vrBtn span","Explore in VR","استكشف الواقع الافتراضي"],
+[".story-content .tag","BEHIND THE ARTIFACT","وراء القطعة الأثرية"],
+[".discover-heading .tag","A CLOSER LOOK","نظرة عن قرب"],
+[".links a:nth-child(1)","Home","الرئيسية"],
+[".links a:nth-child(2)","About","عن المتحف"],
+[".links a:nth-child(3)","Artifacts","القطع الأثرية"],
+[".links a:nth-child(4)","Contact","تواصل معنا"],
+[".links a:nth-child(5)","Gallery","المعرض"],
+[".links a:nth-child(6)","Visit","الزيارة"],
+[".nav-visit","PLAN YOUR VISIT","خطط لزيارتك"]
 ];
 function changeLanguage(value){
-language = value;
-document.documentElement.lang = value;
+language=value;
+document.documentElement.lang=value;
+document.documentElement.dir=value==="ar"?"rtl":"ltr";
 translations.forEach(function(item){
-let element = document.querySelector(item[0]);
+let element=document.querySelector(item[0]);
 if(element){
-element.innerHTML = value === "ar" ? item[2] : item[1];
+element.innerHTML=value==="ar"?item[2]:item[1];
 }
 });
 paintFav(favBtn.classList.contains("active"));
-let open = moreText.classList.contains("show");
-readBtn.innerText = value === "ar" ? (open ? "عرض أقل ⌃" : "اقرأ المزيد ⌄") : (open ? "Read Less ⌃" : "Read More ⌄");
-let item = detailData[selectedDetail];
-detailTitle.innerText = value === "ar" ? item.titleAr : item.title;
-detailText.innerText = value === "ar" ? item.textAr : item.text;
+let open=moreText.classList.contains("show");
+readBtn.innerText=value==="ar"?(open?"عرض أقل ⌃":"اقرأ المزيد ⌄"):(open?"Read Less ⌃":"Read More ⌄");
+let item=detailData[selectedDetail];
+detailTitle.innerText=value==="ar"?item.titleAr:item.title;
+detailText.innerText=value==="ar"?item.textAr:item.text;
+try{
+localStorage.setItem("nmec-language",value);
+}catch(e){}
 }
-document.getElementById("english").onclick = function(){
+document.getElementById("english").onclick=function(){
 changeLanguage("en");
 };
-document.getElementById("arabic").onclick = function(){
+document.getElementById("arabic").onclick=function(){
 changeLanguage("ar");
 };
+try{
+if(localStorage.getItem("nmec-language")==="ar"){
+changeLanguage("ar");
+}
+}catch(e){}
 </script>
 </body>
 </html>

@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>NMEC | Virtual Museum</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://aframe.io/releases/1.7.0/aframe.min.js"></script>
+</head>
+<body class="temple-vr">
+<a class="temple-back" href="artifacts.html">←</a>
+<div class="temple-information" id="artifactInfo">
+<span id="artifactEra"></span>
+<h2 id="artifactName"></h2>
+<div class="temple-line"></div>
+<p id="artifactDate"></p>
+<p id="artifactDescription"></p>
+</div>
+<div id="templeLoading">Loading Museum...</div>
+<a-scene id="museumScene" renderer="antialias:true;colorManagement:true" xr-mode-ui="enabled:true">
+<a-sky color="#e3d0b2"></a-sky>
+<a-entity light="type:ambient;color:#fff5e6;intensity:2"></a-entity>
+<a-entity light="type:directional;color:#fff1d5;intensity:2.5" position="0 15 20"></a-entity>
+<a-entity light="type:directional;color:#ffe8c5;intensity:1.5" position="-15 10 5"></a-entity>
+<a-entity light="type:directional;color:#ffe8c5;intensity:1.5" position="15 10 5"></a-entity>
+<a-entity light="type:point;color:#ffe4b5;intensity:45;distance:20;decay:2" position="0 5 8"></a-entity>
+<a-entity light="type:point;color:#fff0d5;intensity:45;distance:20;decay:2" position="-5 5 3"></a-entity>
+<a-entity light="type:point;color:#fff0d5;intensity:45;distance:20;decay:2" position="5 5 3"></a-entity>
+<a-entity light="type:point;color:#ffe4b5;intensity:45;distance:20;decay:2" position="0 5 -4"></a-entity>
+<a-entity light="type:point;color:#fff2d8;intensity:35;distance:15;decay:2" position="0 5 15"></a-entity>
+<a-entity light="type:point;color:#ffe8bd;intensity:30;distance:12;decay:2" position="-6 4 -3"></a-entity>
+<a-entity light="type:point;color:#ffe8bd;intensity:30;distance:12;decay:2" position="6 4 -3"></a-entity>
+<a-entity id="temple"></a-entity>
+<a-plane position="0 -0.05 0" rotation="-90 0 0" width="100" height="100" material="color:#bda382;roughness:0.9"></a-plane>
+<a-entity id="exhibits"></a-entity>
+<a-entity id="rig" position="0 0 24">
+<a-camera id="vrCamera" position="0 1.65 0" wasd-controls="enabled:false" look-controls="enabled:true"></a-camera>
+</a-entity>
+</a-scene>
+<script>
+let scene=document.getElementById("museumScene");
+let temple=document.getElementById("temple");
+let exhibits=document.getElementById("exhibits");
+let camera=document.getElementById("vrCamera");
+let rig=document.getElementById("rig");
+let info=document.getElementById("artifactInfo");
+let loading=document.getElementById("templeLoading");
+let loaded=0;
+let templeReady=false;
+let currentArtifact=null;
+let artifacts=[
+{
+name:"Statue of Khafre",
+era:"ANCIENT EGYPT",
+date:"Fourth Dynasty | Old Kingdom",
+file:"statue_of_khafre_egyptian_museum_cairo.glb",
+description:"Khafre was a king of the Fourth Dynasty and commissioned the second great pyramid at Giza. His seated statues symbolize royal authority and divine protection.",
+x:-4.8,
+z:7.2,
+height:1.45,
+rotation:65
+},
+{
+name:"Statue of Ramesses III",
+era:"ANCIENT EGYPT",
+date:"Twentieth Dynasty | New Kingdom",
+file:"statue_of_ramesses_iii.glb",
+description:"Ramesses III was a ruler of the New Kingdom. He is known for his military campaigns and his mortuary temple at Medinet Habu.",
+x:4.8,
+z:7.2,
+height:1.45,
+rotation:-65
+},
+{
+name:"Head of Amenemhat III",
+era:"MIDDLE KINGDOM",
+date:"Twelfth Dynasty | 19th Century BC",
+file:"granite_head_of_amenemhat_iii.glb",
+description:"Amenemhat III ruled during the Middle Kingdom. His reign was associated with agricultural development and monumental architecture.",
+x:-4.8,
+z:1.8,
+height:0.95,
+rotation:65
+},
+{
+name:"Mosque Pulpit",
+era:"ISLAMIC HERITAGE",
+date:"Islamic Period",
+file:"mosque_pulpit_minbar.glb",
+description:"The minbar is a raised pulpit used for sermons in mosques. Historic minbars demonstrate the craftsmanship and decorative traditions of Islamic architecture.",
+x:4.8,
+z:1.8,
+height:1.6,
+rotation:-65
+},
+{
+name:"Coptic Niche of Bawit",
+era:"COPTIC HERITAGE",
+date:"Late Antiquity",
+file:"nicho_de_bawit_en_el_monasterio_de_san_apolo.glb",
+description:"Bawit was an important Coptic monastic settlement in Egypt. Its painted niches reflect the artistic and religious traditions of early Egyptian Christianity.",
+x:0,
+z:-4.6,
+height:1.4,
+rotation:0
+}
+];
+function createEntity(type,attributes,parent){
+let element=document.createElement(type);
+Object.keys(attributes).forEach(function(key){
+element.setAttribute(key,attributes[key]);
+});
+parent.appendChild(element);
+return element;
+}
+function updateLoading(){
+loaded++;
+if(loaded>=6&&templeReady){
+loading.style.display="none";
+}
+}
+function loadTemple(){
+temple.addEventListener("model-loaded",function(){
+let mesh=temple.getObject3D("mesh");
+mesh.updateWorldMatrix(true,true);
+let selected=null;
+mesh.traverse(function(child){
+if(child.isMesh&&child.name==="Cube_egypt_temple_2_0"){
+selected=child;
+}
+});
+if(!selected){
+loading.innerText="Temple mesh not found";
+return;
+}
+let geometry=selected.geometry.clone();
+geometry.applyMatrix4(selected.matrixWorld);
+let middleTemple=new THREE.Mesh(geometry,selected.material);
+temple.removeObject3D("mesh");
+temple.setObject3D("mesh",middleTemple);
+geometry.computeBoundingBox();
+middleTemple.scale.setScalar(0.03);
+middleTemple.position.set(0,0.085,0);
+middleTemple.updateMatrixWorld(true);
+templeReady=true;
+updateLoading();
+},{once:true});
+temple.addEventListener("model-error",function(){
+loading.innerText="Unable to load temple";
+},{once:true});
+temple.setAttribute("gltf-model","img/egyptian_temples.glb");
+}
+function fitModel(model,height,width){
+let mesh=model.getObject3D("mesh");
+if(!mesh){
+return;
+}
+model.object3D.updateWorldMatrix(true,true);
+let inverse=new THREE.Matrix4().copy(model.object3D.matrixWorld).invert();
+let box=new THREE.Box3();
+mesh.traverse(function(child){
+if(child.isMesh&&child.geometry){
+child.geometry.computeBoundingBox();
+let localBox=child.geometry.boundingBox.clone();
+let matrix=new THREE.Matrix4().multiplyMatrices(inverse,child.matrixWorld);
+localBox.applyMatrix4(matrix);
+box.union(localBox);
+}
+});
+if(box.isEmpty()){
+return;
+}
+let size=box.getSize(new THREE.Vector3());
+let center=box.getCenter(new THREE.Vector3());
+let scale=Math.min(height/Math.max(size.y,0.001),width/Math.max(size.x,size.z,0.001));
+let wrapper=new THREE.Group();
+model.object3D.remove(mesh);
+wrapper.add(mesh);
+model.object3D.add(wrapper);
+wrapper.scale.setScalar(scale);
+wrapper.position.set(
+-center.x*scale,
+-box.min.y*scale,
+-center.z*scale
+);
+wrapper.updateMatrixWorld(true);
+}
+function createArtifact(item){
+let group=createEntity("a-entity",{
+position:item.x+" 1.35 "+item.z
+},exhibits);
+createEntity("a-box",{
+position:"0 0.12 0",
+width:1.3,
+height:0.24,
+depth:1.3,
+material:"color:#5d4128;roughness:0.55"
+},group);
+createEntity("a-box",{
+position:"0 0.25 0",
+width:1.34,
+height:0.025,
+depth:1.34,
+material:"color:#d8b77b;metalness:0.35;roughness:0.35"
+},group);
+createEntity("a-box",{
+position:"0 0.025 0",
+width:1.34,
+height:0.025,
+depth:1.34,
+material:"color:#ffcc77;emissive:#ffb94f;emissiveIntensity:1.5"
+},group);
+createEntity("a-entity",{
+position:"0 2.8 0",
+rotation:"-90 0 0",
+light:"type:spot;color:#fff1d0;intensity:45;angle:40;penumbra:0.85;distance:7;decay:2"
+},group);
+createEntity("a-entity",{
+position:"0 1.3 1",
+light:"type:point;color:#fff4e0;intensity:12;distance:5;decay:2"
+},group);
+let model=createEntity("a-entity",{
+position:"0 0.27 0",
+rotation:"0 "+item.rotation+" 0"
+},group);
+model.addEventListener("model-loaded",function(){
+fitModel(model,item.height,1.1);
+item.ready=true;
+updateLoading();
+},{once:true});
+model.addEventListener("model-error",function(){
+console.error("Unable to load "+item.file);
+updateLoading();
+},{once:true});
+model.setAttribute("gltf-model","img/"+item.file);
+item.group=group;
+item.model=model;
+}
+function buildMuseum(){
+loadTemple();
+artifacts.forEach(function(item){
+createArtifact(item);
+});
+}
+if(scene.hasLoaded){
+buildMuseum();
+}else{
+scene.addEventListener("loaded",buildMuseum,{once:true});
+}
+function showInformation(item){
+if(currentArtifact!==item){
+currentArtifact=item;
+document.getElementById("artifactEra").innerText=item.era;
+document.getElementById("artifactName").innerText=item.name;
+document.getElementById("artifactDate").innerText=item.date;
+document.getElementById("artifactDescription").innerText=item.description;
+}
+info.classList.add("active");
+}
+function hideInformation(){
+info.classList.remove("active");
+currentArtifact=null;
+}
+let cameraPosition=new THREE.Vector3();
+let cameraDirection=new THREE.Vector3();
+let artifactPosition=new THREE.Vector3();
+let difference=new THREE.Vector3();
+function checkArtifacts(){
+if(scene.camera){
+scene.camera.getWorldPosition(cameraPosition);
+scene.camera.getWorldDirection(cameraDirection);
+cameraDirection.y=0;
+cameraDirection.normalize();
+let nearest=null;
+let nearestDistance=2.8;
+artifacts.forEach(function(item){
+if(!item.ready){
+return;
+}
+item.group.object3D.getWorldPosition(artifactPosition);
+artifactPosition.y=cameraPosition.y;
+difference.subVectors(artifactPosition,cameraPosition);
+let distance=difference.length();
+if(distance>0.01){
+let facing=cameraDirection.dot(difference.normalize());
+if(distance<nearestDistance&&facing>0.75){
+nearest=item;
+nearestDistance=distance;
+}
+}
+});
+if(nearest){
+showInformation(nearest);
+}else{
+hideInformation();
+}
+}
+requestAnimationFrame(checkArtifacts);
+}
+checkArtifacts();
+let keys={};
+window.addEventListener("keydown",function(e){
+keys[e.key.toLowerCase()]=true;
+if(["w","a","s","d","arrowup","arrowdown","arrowleft","arrowright"].includes(e.key.toLowerCase())){
+e.preventDefault();
+}
+});
+window.addEventListener("keyup",function(e){
+keys[e.key.toLowerCase()]=false;
+});
+window.addEventListener("blur",function(){
+keys={};
+walking=false;
+});
+let collisionRay=new THREE.Raycaster();
+let collisionOrigin=new THREE.Vector3();
+let collisionDirection=new THREE.Vector3();
+let upDirection=new THREE.Vector3(0,1,0);
+function floorHeight(z){
+if(z>=13.8){
+return 0;
+}
+if(z>10.8){
+return (13.8-z)/3*1.35;
+}
+return 1.35;
+}
+function canMove(direction,distance){
+let templeMesh=temple.getObject3D("mesh");
+if(!templeReady||!templeMesh){
+return false;
+}
+let position=rig.object3D.position;
+let nextX=position.x+direction.x*distance;
+let nextZ=position.z+direction.z*distance;
+if(Math.abs(nextX)>35||Math.abs(nextZ)>40){
+return false;
+}
+let blocked=false;
+let angles=[-0.65,0,0.65];
+let heights=[0.65,1.25];
+let ground=Math.max(position.y,floorHeight(nextZ));
+heights.forEach(function(height){
+angles.forEach(function(angle){
+collisionDirection.copy(direction);
+collisionDirection.applyAxisAngle(upDirection,angle);
+collisionOrigin.set(position.x,ground+height,position.z);
+collisionRay.set(collisionOrigin,collisionDirection);
+collisionRay.near=0;
+collisionRay.far=distance+0.35;
+let hits=collisionRay.intersectObject(templeMesh,true);
+if(hits.length>0){
+blocked=true;
+}
+});
+});
+artifacts.forEach(function(item){
+let dx=Math.abs(nextX-item.x);
+let dz=Math.abs(nextZ-item.z);
+if(dx<0.95&&dz<0.95){
+blocked=true;
+}
+});
+return !blocked;
+}
+let walking=false;
+let touchStart=0;
+let touchX=0;
+let touchY=0;
+scene.addEventListener("touchstart",function(e){
+if(e.touches.length===1){
+touchStart=Date.now();
+touchX=e.touches[0].clientX;
+touchY=e.touches[0].clientY;
+walking=true;
+}
+},{passive:true});
+scene.addEventListener("touchmove",function(e){
+if(e.touches.length===1){
+let dx=e.touches[0].clientX-touchX;
+let dy=e.touches[0].clientY-touchY;
+if(Math.abs(dx)>12||Math.abs(dy)>12){
+walking=false;
+}
+}
+},{passive:true});
+scene.addEventListener("touchend",function(){
+walking=false;
+});
+scene.addEventListener("touchcancel",function(){
+walking=false;
+});
+let forward=new THREE.Vector3();
+let right=new THREE.Vector3();
+let movement=new THREE.Vector3();
+let lastTime=performance.now();
+function moveVisitor(time){
+let delta=Math.min((time-lastTime)/1000,0.05);
+lastTime=time;
+if(scene.camera&&templeReady){
+scene.camera.getWorldDirection(forward);
+forward.y=0;
+forward.normalize();
+right.crossVectors(forward,upDirection);
+right.normalize();
+movement.set(0,0,0);
+if(keys["w"]||keys["arrowup"]){
+movement.add(forward);
+}
+if(keys["s"]||keys["arrowdown"]){
+movement.sub(forward);
+}
+if(keys["d"]||keys["arrowright"]){
+movement.add(right);
+}
+if(keys["a"]||keys["arrowleft"]){
+movement.sub(right);
+}
+if(walking&&Date.now()-touchStart>350){
+movement.add(forward);
+}
+if(movement.lengthSq()>0){
+movement.normalize();
+let distance=delta*2.5;
+if(canMove(movement,distance)){
+rig.object3D.position.addScaledVector(movement,distance);
+}
+}
+let targetHeight=floorHeight(rig.object3D.position.z);
+rig.object3D.position.y+=(targetHeight-rig.object3D.position.y)*0.12;
+}
+requestAnimationFrame(moveVisitor);
+}
+requestAnimationFrame(moveVisitor);
+setTimeout(function(){
+if(templeReady){
+loading.style.display="none";
+}
+},45000);
+</script>
+</body>
+</html>

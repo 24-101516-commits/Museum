@@ -43,9 +43,18 @@
 </header>
 <section class="art-page">
 <div class="thumbs">
-<button class="angle-thumb on" data-orbit="0deg 78deg auto"><span>Front</span></button>
-<button class="angle-thumb" data-orbit="90deg 78deg auto"><span>Side</span></button>
-<button class="angle-thumb" data-orbit="200deg 78deg auto"><span>Back</span></button>
+<button type="button" class="angle-thumb on" data-orbit="0deg 78deg auto">
+<model-viewer src="img/granite_head_of_amenemhat_iii.glb" camera-orbit="0deg 78deg auto" interaction-prompt="none" loading="lazy" aria-hidden="true"></model-viewer>
+<span>Front</span>
+</button>
+<button type="button" class="angle-thumb" data-orbit="90deg 78deg auto">
+<model-viewer src="img/granite_head_of_amenemhat_iii.glb" camera-orbit="90deg 78deg auto" interaction-prompt="none" loading="lazy" aria-hidden="true"></model-viewer>
+<span>Side</span>
+</button>
+<button type="button" class="angle-thumb" data-orbit="180deg 78deg auto">
+<model-viewer src="img/granite_head_of_amenemhat_iii.glb" camera-orbit="180deg 78deg auto" interaction-prompt="none" loading="lazy" aria-hidden="true"></model-viewer>
+<span>Back</span>
+</button>
 </div>
 <div class="art-arch">
 <div class="sparks"></div>
@@ -81,7 +90,7 @@ ar-scale="auto"
 ar-modes="webxr scene-viewer quick-look">
 <button slot="ar-button" hidden></button>
 </model-viewer>
-<p id="fallbackImg" class="fallback-img" style="display:none">Unable to load the 3D model. Please reload the page.</p>
+<p id="fallbackImg" class="fallback-img" hidden>Unable to load the 3D model. Please reload the page.</p>
 </div>
 </div>
 <div class="hint"><span>↻</span> 360°</div>
@@ -365,7 +374,7 @@ mv.removeAttribute("auto-rotate");
 mv.addEventListener("error",function(){
 modelFailed = true;
 mv.style.display = "none";
-fallback.style.display = "block";
+fallback.hidden = false;
 hint.classList.add("gone");
 });
 mv.addEventListener("camera-change",function(e){
@@ -392,11 +401,7 @@ rotateBtn.innerText = "Ⅱ";
 },5000);
 }
 }else{
-fallback.style.opacity = 0;
-setTimeout(function(){
-if(t.src) fallback.src = t.src;
-fallback.style.opacity = 1;
-},220);
+
 }
 };
 });
