@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+<title>NMEC | Artifacts</title>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.1.0/model-viewer.min.js"></script>
+</head>
+<body class="art-body">
+<header class="nav">
+<div class="logo" onclick="location.href='index.html'">
+<span class="logo-icon">
+<svg width="28" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2">
+<path d="M3 9L16 2L29 9H3ZM5 12H27M7 12V26M13 12V26M19 12V26M25 12V26M3 27H29M2 30H30"/>
+</svg>
+</span>
+<h2>NMEC</h2>
+<span class="logo-line"></span>
+<p>NATIONAL MUSEUM OF<br>EGYPTIAN CIVILIZATION</p>
+</div>
+<nav class="links" id="links">
+<a href="index.html">Home</a>
+<a href="index.html#eras">About</a>
+<a href="artifacts.html" class="active-link">Artifacts</a>
+<a href="index.html#visit">Contact</a>
+<a href="index.html#gallery">Gallery</a>
+<a href="index.html#visit">Visit</a>
+</nav>
+<div class="nav-right">
+<span class="search" onclick="focusSearch()">
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+<circle cx="10" cy="10" r="6"/>
+<path d="M15 15L21 21"/>
+</svg>
+</span>
+<span class="lang"><b id="english">EN</b> / <b id="arabic">AR</b></span>
+<button class="btn" onclick="goVisit()">PLAN YOUR VISIT</button>
+<button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+</div>
+</header>
+<section class="art-hero">
+<div class="art-hero-bg"></div>
+<div class="art-hero-text">
+<p class="tag">EXPLORE OUR COLLECTION</p>
+<h1>ARTIFACTS</h1>
+<p>Discover remarkable artifacts that tell the story of Egypt's civilization through the Ancient, Coptic and Islamic periods.</p>
+</div>
+<div class="art-hero-image">
+<img id="heroImage" alt="Ancient Egyptian temple">
+</div>
+</section>
+<section class="art-filter" id="filters">
+<div class="filter-buttons">
+<button class="filter-btn active" data-era="all">All Artifacts</button>
+<button class="filter-btn" data-era="ancient">Ancient Egypt</button>
+<button class="filter-btn" data-era="coptic">Coptic Egypt</button>
+<button class="filter-btn" data-era="islamic">Islamic Egypt</button>
+</div>
+<div class="art-search">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+<circle cx="10" cy="10" r="6"/>
+<path d="M15 15L21 21"/>
+</svg>
+<input type="search" id="artifactSearch" placeholder="Search artifacts..." aria-label="Search artifacts">
+</div>
+<select id="sortArtifacts" aria-label="Sort artifacts">
+<option value="default">Sort by: Default</option>
+<option value="az">Name: A-Z</option>
+<option value="za">Name: Z-A</option>
+<option value="oldest">Oldest First</option>
+<option value="newest">Newest First</option>
+</select>
+</section>
+<main class="art-list" id="artList"></main>
+<div class="no-artifacts" id="noArtifacts" hidden>
+<h2>No artifacts found</h2>
+<p>Try searching for another artifact.</p>
+<button class="btn" onclick="resetFilters()">Show All Artifacts</button>
+</div>
+<footer id="visit">
+<div class="f-about">
+<div class="logo" onclick="location.href='index.html'">
+<span class="logo-icon">
+<svg width="28" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2">
+<path d="M3 9L16 2L29 9H3ZM5 12H27M7 12V26M13 12V26M19 12V26M25 12V26M3 27H29M2 30H30"/>
+</svg>
+</span>
+<h2>NMEC</h2>
+</div>
+<p><b>One museum, three eras — the continuous story of Egyptian civilization in Fustat, Old Cairo.</b></p>
+</div>
+<div>
+<h4>Quick Links</h4>
+<p onclick="location.href='index.html'">Home</p>
+<p onclick="goSection('filters')">Artifacts</p>
+<p onclick="goVisit()">Visit</p>
+<p onclick="location.href='index.html#eras'">About</p>
+<p onclick="goVisit()">Contact</p>
+</div>
+<div>
+<h4>Visit</h4>
+<p onclick="goVisit()">Opening Hours</p>
+<p onclick="goVisit()">Tickets</p>
+<p onclick="goMap()">How to Get Here</p>
+<p onclick="goVisit()">Museum Map</p>
+<p onclick="goVisit()">Accessibility</p>
+</div>
+<div>
+<h4>Follow Us</h4>
+<div class="social">
+<a href="https://www.instagram.com/nmecmuseum/" target="_blank" rel="noopener" aria-label="Instagram">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+<rect x="3" y="3" width="18" height="18" rx="5"/>
+<circle cx="12" cy="12" r="4"/>
+<circle cx="17.5" cy="6.5" r="1"/>
+</svg>
+</a>
+<a href="https://www.facebook.com/NMECmuseum/" target="_blank" rel="noopener" aria-label="Facebook">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+<path d="M14 21V12H17L18 8H14V6C14 4 15 4 18 4V1H15C11 1 10 3 10 6V8H7V12H10V21"/>
+</svg>
+</a>
+<a href="https://www.youtube.com/results?search_query=NMEC+Museum" target="_blank" rel="noopener" aria-label="YouTube">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+<rect x="2" y="5" width="20" height="14" rx="4"/>
+<path d="M10 9L16 12L10 15Z"/>
+</svg>
+</a>
+</div>
+</div>
+<p class="copy">© 2024 National Museum of Egyptian Civilization. All rights reserved.</p>
+</footer>
+<button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+<script>
+let artifacts = [
+{
+id:"khafre",
+name:"Statue of Khafre",
+arabic:"تمثال خفرع",
+era:"ancient",
+category:"ANCIENT EGYPT",
+categoryAr:"مصر القديمة",
+date:"Old Kingdom",
+year:-2500,
+model:"img/statue_of_khafre_egyptian_museum_cairo.glb",
+background:"Ancient Egyptian Limestone Relief with Hieroglyphs",
+page:"card1.html",
+description:"A remarkable royal statue representing the power, stability and artistic achievements of ancient Egyptian civilization.",
+descriptionAr:"تمثال ملكي يعكس القوة والاستقرار والتطور الفني في الحضارة المصرية القديمة."
+},
+{
+id:"ramesses",
+name:"Statue of Ramesses III",
+arabic:"تمثال رمسيس الثالث",
+era:"ancient",
+category:"ANCIENT EGYPT",
+categoryAr:"مصر القديمة",
+date:"New Kingdom",
+year:-1180,
+model:"img/statue_of_ramesses_iii.glb",
+background:"Ancient Pharaoh in Golden Museum Light",
+page:"card2.html",
+description:"A representation of one of the last great pharaohs of the New Kingdom, reflecting the strength and legacy of Egyptian royalty.",
+descriptionAr:"تمثال لأحد آخر الفراعنة العظماء في عصر الدولة الحديثة ويعكس قوة الملوك المصريين."
+},
+{
+id:"amenemhat",
+name:"Head of Amenemhat III",
+arabic:"رأس أمنمحات الثالث",
+era:"ancient",
+category:"ANCIENT EGYPT",
+categoryAr:"مصر القديمة",
+date:"Middle Kingdom",
+year:-1800,
+model:"img/granite_head_of_amenemhat_iii.glb",
+background:"Golden Hieroglyphs on Ancient Stone",
+page:"card3.html",
+description:"A granite royal portrait that reflects the distinctive sculpture and craftsmanship of Egypt's Middle Kingdom.",
+descriptionAr:"رأس ملكي من الجرانيت يعكس أسلوب النحت المميز في عصر الدولة الوسطى."
+},
+{
+id:"minbar",
+name:"Mosque Pulpit",
+arabic:"منبر المسجد",
+era:"islamic",
+category:"ISLAMIC EGYPT",
+categoryAr:"مصر الإسلامية",
+date:"Islamic Period",
+year:1200,
+model:"img/mosque_pulpit_minbar.glb",
+background:"Ancient Egyptian Sarcophagus Relief",
+page:"card4.html",
+description:"An example of Islamic craftsmanship, featuring decorative details and architectural traditions that developed throughout Egyptian history.",
+descriptionAr:"قطعة تعكس جمال الفنون الإسلامية والزخارف والتقاليد المعمارية عبر التاريخ المصري."
+},
+{
+id:"bawit",
+name:"Coptic Niche of Bawit",
+arabic:"حنية دير باويط",
+era:"coptic",
+category:"COPTIC EGYPT",
+categoryAr:"مصر القبطية",
+date:"Coptic Period",
+year:600,
+model:"img/nicho_de_bawit_en_el_monasterio_de_san_apolo.glb",
+background:"Gilded Egyptian Sarcophagus in Museum Light",
+page:"card5.html",
+description:"An architectural element from the Monastery of Bawit, reflecting the artistic and spiritual heritage of Coptic Egypt.",
+descriptionAr:"عنصر معماري من دير باويط يعكس التراث الفني والروحي لمصر القبطية."
+}
+];
+let currentEra = "all";
+let language = "en";
+let artList = document.getElementById("artList");
+let artifactSearch = document.getElementById("artifactSearch");
+let sortArtifacts = document.getElementById("sortArtifacts");
+let filterButtons = document.querySelectorAll(".filter-btn");
+let noArtifacts = document.getElementById("noArtifacts");
+let reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let imageCache = {};
+function loadImage(element,name){
+if(imageCache[name]){
+element.src = imageCache[name];
+return;
+}
+let extensions = [".png",".jpg",".jpeg",".webp",".jfif"];
+let index = 0;
+element.onload = function(){
+imageCache[name] = element.src;
+};
+element.onerror = function(){
+index++;
+if(index < extensions.length){
+element.src = "img/" + name + extensions[index];
+}else{
+element.onerror = null;
+element.hidden = true;
+}
+};
+element.src = "img/" + name + extensions[index];
+}
+loadImage(document.getElementById("heroImage"),"Ancient Pharaoh in Golden Museum Light");
+function goSection(id){
+document.getElementById(id).scrollIntoView({behavior:reduced ? "auto" : "smooth"});
+}
+function focusSearch(){
+goSection("filters");
+artifactSearch.focus({preventScroll:true});
+}
+function goVisit(){
+window.open("https://nmec.gov.eg/","_blank","noopener");
+}
+function goMap(){
+window.open("https://www.google.com/maps/search/?api=1&query=National+Museum+of+Egyptian+Civilization","_blank","noopener");
+}
+function goDetails(page){
+location.href = page;
+}
+let observer = new IntersectionObserver(function(entries){
+entries.forEach(function(entry){
+let model = entry.target.querySelector("model-viewer");
+let button = entry.target.querySelector(".rotate-control");
+if(entry.isIntersecting){
+entry.target.classList.add("visible");
+if(model && !reduced && model.dataset.paused !== "true"){
+model.setAttribute("auto-rotate","");
+button.innerText = "Ⅱ";
+}
+}else{
+if(model){
+model.removeAttribute("auto-rotate");
+button.innerText = "▷";
+}
+}
+});
+},{threshold:0.1});
+function showArtifacts(){
+observer.disconnect();
+artList.innerHTML = "";
+let searchValue = artifactSearch.value.toLowerCase().trim();
+let filtered = artifacts.filter(function(item){
+let eraMatch = currentEra === "all" || item.era === currentEra;
+let searchMatch = (item.name+" "+item.arabic+" "+item.category+" "+item.categoryAr+" "+item.description+" "+item.descriptionAr).toLowerCase().includes(searchValue);
+return eraMatch && searchMatch;
+});
+if(sortArtifacts.value === "az"){
+filtered.sort(function(a,b){
+return a.name.localeCompare(b.name);
+});
+}
+if(sortArtifacts.value === "za"){
+filtered.sort(function(a,b){
+return b.name.localeCompare(a.name);
+});
+}
+if(sortArtifacts.value === "oldest"){
+filtered.sort(function(a,b){
+return a.year-b.year;
+});
+}
+if(sortArtifacts.value === "newest"){
+filtered.sort(function(a,b){
+return b.year-a.year;
+});
+}
+filtered.forEach(function(item,index){
+let direction = index%2 === 0 ? "model-left" : "model-right";
+let name = language === "ar" ? item.arabic : item.name;
+let category = language === "ar" ? item.categoryAr : item.category;
+let description = language === "ar" ? item.descriptionAr : item.description;
+let buttonText = language === "ar" ? "عرض التفاصيل" : "View Details";
+artList.innerHTML += `
+<section class="art-page ${direction}" id="${item.id}">
+<div class="art-page-bg">
+<img class="artifact-background" data-image="${item.background}" alt="">
+</div>
+<div class="art-page-model">
+<div class="artifact-arch">
+<div class="arch-glow"></div>
+<div class="artifact-sparks"></div>
+<model-viewer
+src="${item.model}"
+alt="${item.name}"
+camera-controls
+auto-rotate-delay="1000"
+rotation-per-second="12deg"
+camera-orbit="0deg 75deg 100%"
+field-of-view="30deg"
+min-field-of-view="15deg"
+max-field-of-view="45deg"
+shadow-intensity="1"
+shadow-softness="0.8"
+exposure="1.1"
+interaction-prompt="none"
+touch-action="pan-y"
+loading="lazy"
+data-paused="false">
+</model-viewer>
+<div class="artifact-platform"></div>
+<div class="artifact-platform-light"></div>
+</div>
+<div class="artifact-controls">
+<button class="rotate-control" onclick="rotateModel('${item.id}',this)" title="Pause or play rotation">▷</button>
+<button onclick="resetModel('${item.id}')" title="Reset view">↻</button>
+<button onclick="zoomModel('${item.id}',-5)" title="Zoom in">+</button>
+<button onclick="zoomModel('${item.id}',5)" title="Zoom out">−</button>
+</div>
+<div class="artifact-hint">↻ 360°</div>
+</div>
+<div class="art-page-text">
+<p class="artifact-tag">${category}</p>
+<h2>${name}</h2>
+<p class="artifact-description">${description}</p>
+<button class="btn" onclick="goDetails('${item.page}')">${buttonText} →</button>
+</div>
+<div class="artifact-decoration"></div>
+</section>
+`;
+});
+noArtifacts.hidden = filtered.length !== 0;
+document.querySelectorAll(".artifact-background").forEach(function(img){
+loadImage(img,img.dataset.image);
+});
+document.querySelectorAll(".art-page").forEach(function(page){
+observer.observe(page);
+});
+createSparks();
+}
+function createSparks(){
+if(reduced){
+return;
+}
+document.querySelectorAll(".artifact-sparks").forEach(function(container){
+for(let i=0;i<12;i++){
+let spark = document.createElement("span");
+let size = 2+Math.random()*4;
+spark.className = "spark";
+spark.style.width = size+"px";
+spark.style.height = size+"px";
+spark.style.left = (10+Math.random()*80)+"%";
+spark.style.animationDuration = (5+Math.random()*6)+"s";
+spark.style.animationDelay = (Math.random()*7)+"s";
+spark.style.setProperty("--dx",(Math.random()*40-20)+"px");
+container.appendChild(spark);
+}
+});
+}
+filterButtons.forEach(function(button){
+button.onclick = function(){
+currentEra = button.dataset.era;
+filterButtons.forEach(function(item){
+item.classList.remove("active");
+});
+button.classList.add("active");
+showArtifacts();
+};
+});
+let searchTimer;
+artifactSearch.oninput = function(){
+clearTimeout(searchTimer);
+searchTimer = setTimeout(showArtifacts,200);
+};
+sortArtifacts.onchange = function(){
+showArtifacts();
+};
+function resetFilters(){
+currentEra = "all";
+artifactSearch.value = "";
+sortArtifacts.value = "default";
+filterButtons.forEach(function(button){
+button.classList.toggle("active",button.dataset.era === "all");
+});
+showArtifacts();
+}
+function rotateModel(id,button){
+let model = document.querySelector("#"+id+" model-viewer");
+if(model.hasAttribute("auto-rotate")){
+model.removeAttribute("auto-rotate");
+model.dataset.paused = "true";
+button.innerText = "▷";
+}else{
+model.setAttribute("auto-rotate","");
+model.dataset.paused = "false";
+button.innerText = "Ⅱ";
+}
+}
+function resetModel(id){
+let model = document.querySelector("#"+id+" model-viewer");
+model.cameraOrbit = "0deg 75deg 100%";
+model.fieldOfView = "30deg";
+if(model.loaded){
+model.resetTurntableRotation();
+model.jumpCameraToGoal();
+}
+}
+function zoomModel(id,value){
+let model = document.querySelector("#"+id+" model-viewer");
+if(!model.loaded){
+return;
+}
+let zoom = model.getFieldOfView()+value;
+zoom = Math.max(15,Math.min(45,zoom));
+model.fieldOfView = zoom+"deg";
+}
+let params = new URLSearchParams(location.search);
+let selectedEra = params.get("era");
+let selectedSearch = params.get("search");
+if(["ancient","coptic","islamic"].includes(selectedEra)){
+currentEra = selectedEra;
+filterButtons.forEach(function(button){
+button.classList.toggle("active",button.dataset.era === selectedEra);
+});
+}
+if(selectedSearch){
+artifactSearch.value = selectedSearch;
+}
+showArtifacts();
+if(selectedEra || selectedSearch){
+goSection("filters");
+}
+let menuBtn = document.getElementById("menuBtn");
+let links = document.getElementById("links");
+menuBtn.onclick = function(){
+links.classList.toggle("active");
+};
+document.querySelectorAll(".links a").forEach(function(link){
+link.onclick = function(){
+links.classList.remove("active");
+};
+});
+let backTop = document.getElementById("backTop");
+window.addEventListener("scroll",function(){
+backTop.classList.toggle("show",window.scrollY>500);
+});
+backTop.onclick = function(){
+window.scrollTo({top:0,behavior:reduced ? "auto" : "smooth"});
+};
+let hero = document.querySelector(".art-hero");
+let heroImage = document.querySelector(".art-hero-image");
+window.addEventListener("scroll",function(){
+if(reduced){
+return;
+}
+if(window.scrollY < hero.offsetHeight){
+heroImage.style.transform = "translateY("+window.scrollY*0.15+"px)";
+}
+document.querySelectorAll(".art-page").forEach(function(page){
+let rect = page.getBoundingClientRect();
+if(rect.top < window.innerHeight && rect.bottom > 0){
+let bg = page.querySelector(".art-page-bg");
+let move = (window.innerHeight/2-rect.top-rect.height/2)*0.06;
+bg.style.transform = "translateY("+move+"px)";
+}
+});
+},{passive:true});
+artList.addEventListener("pointermove",function(e){
+if(reduced || e.pointerType === "touch"){
+return;
+}
+let page = e.target.closest(".art-page");
+if(page){
+let rect = page.getBoundingClientRect();
+let x = (e.clientX-rect.left)/rect.width*100;
+let y = (e.clientY-rect.top)/rect.height*100;
+page.style.setProperty("--mouse-x",x+"%");
+page.style.setProperty("--mouse-y",y+"%");
+}
+});
+let translations = [
+[".links a:nth-child(1)","Home","الرئيسية"],
+[".links a:nth-child(2)","About","عن المتحف"],
+[".links a:nth-child(3)","Artifacts","القطع الأثرية"],
+[".links a:nth-child(4)","Contact","تواصل معنا"],
+[".links a:nth-child(5)","Gallery","المعرض"],
+[".links a:nth-child(6)","Visit","الزيارة"],
+[".nav-right .btn","PLAN YOUR VISIT","خطط لزيارتك"],
+[".art-hero h1","ARTIFACTS","القطع الأثرية"],
+[".art-hero .tag","EXPLORE OUR COLLECTION","استكشف مجموعتنا"],
+[".art-hero-text p:last-child","Discover remarkable artifacts that tell the story of Egypt's civilization through the Ancient, Coptic and Islamic periods.","اكتشف القطع الأثرية التي تحكي قصة الحضارة المصرية عبر العصور القديمة والقبطية والإسلامية."],
+[".no-artifacts h2","No artifacts found","لا توجد قطع أثرية"],
+[".no-artifacts p","Try searching for another artifact.","جرب البحث عن قطعة أثرية أخرى."],
+[".no-artifacts .btn","Show All Artifacts","عرض كل القطع الأثرية"],
+[".f-about p","One museum, three eras — the continuous story of Egyptian civilization in Fustat, Old Cairo.","متحف واحد وثلاثة عصور تحكي قصة الحضارة المصرية في الفسطاط بمصر القديمة."],
+["footer > div:nth-child(2) h4","Quick Links","روابط سريعة"],
+["footer > div:nth-child(2) p:nth-of-type(1)","Home","الرئيسية"],
+["footer > div:nth-child(2) p:nth-of-type(2)","Artifacts","القطع الأثرية"],
+["footer > div:nth-child(2) p:nth-of-type(3)","Visit","الزيارة"],
+["footer > div:nth-child(2) p:nth-of-type(4)","About","عن المتحف"],
+["footer > div:nth-child(2) p:nth-of-type(5)","Contact","تواصل معنا"],
+["footer > div:nth-child(3) h4","Visit","الزيارة"],
+["footer > div:nth-child(3) p:nth-of-type(1)","Opening Hours","مواعيد العمل"],
+["footer > div:nth-child(3) p:nth-of-type(2)","Tickets","التذاكر"],
+["footer > div:nth-child(3) p:nth-of-type(3)","How to Get Here","كيفية الوصول"],
+["footer > div:nth-child(3) p:nth-of-type(4)","Museum Map","خريطة المتحف"],
+["footer > div:nth-child(3) p:nth-of-type(5)","Accessibility","إمكانية الوصول"],
+["footer > div:nth-child(4) h4","Follow Us","تابعنا"],
+[".copy","© 2024 National Museum of Egyptian Civilization. All rights reserved.","© ٢٠٢٤ المتحف القومي للحضارة المصرية. جميع الحقوق محفوظة."]
+];
+function changeLanguage(value){
+language = value;
+document.documentElement.lang = value;
+document.documentElement.dir = value === "ar" ? "rtl" : "ltr";
+let arabic = value === "ar";
+translations.forEach(function(item){
+let element = document.querySelector(item[0]);
+if(element){
+element.innerText = arabic ? item[2] : item[1];
+}
+});
+let logoText = document.querySelector("header .logo p");
+logoText.innerHTML = arabic ? "المتحف القومي<br>للحضارة المصرية" : "NATIONAL MUSEUM OF<br>EGYPTIAN CIVILIZATION";
+document.querySelectorAll(".logo h2").forEach(function(logo){
+logo.innerText = arabic ? "المتحف" : "NMEC";
+});
+let names = arabic ? ["كل القطع","مصر القديمة","مصر القبطية","مصر الإسلامية"] : ["All Artifacts","Ancient Egypt","Coptic Egypt","Islamic Egypt"];
+filterButtons.forEach(function(button,index){
+button.innerText = names[index];
+});
+let sorts = arabic ? ["الترتيب الافتراضي","الاسم تصاعدياً","الاسم تنازلياً","الأقدم أولاً","الأحدث أولاً"] : ["Sort by: Default","Name: A-Z","Name: Z-A","Oldest First","Newest First"];
+Array.from(sortArtifacts.options).forEach(function(option,index){
+option.innerText = sorts[index];
+});
+artifactSearch.placeholder = arabic ? "ابحث عن قطعة أثرية..." : "Search artifacts...";
+artifactSearch.setAttribute("aria-label",arabic ? "البحث عن القطع الأثرية" : "Search artifacts");
+sortArtifacts.setAttribute("aria-label",arabic ? "ترتيب القطع الأثرية" : "Sort artifacts");
+document.getElementById("english").classList.toggle("selected",!arabic);
+document.getElementById("arabic").classList.toggle("selected",arabic);
+try{
+localStorage.setItem("nmec-language",value);
+}catch(e){}
+showArtifacts();
+}
+document.getElementById("english").onclick = function(){
+changeLanguage("en");
+};
+document.getElementById("arabic").onclick = function(){
+changeLanguage("ar");
+};
+try{
+let savedLanguage = localStorage.getItem("nmec-language");
+if(savedLanguage === "ar"){
+changeLanguage("ar");
+}
+}catch(e){}
+</script>
+</body>
+</html>

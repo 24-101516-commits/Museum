@@ -3,299 +3,809 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Statue of Akhenaten | NMEC</title>
+<title>Mosque Pulpit | NMEC</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.1.0/model-viewer.min.js"></script>
 </head>
-<body class="art-body" data-id="4">
-
+<body class="art-body detail-body card-four" data-id="4">
 <header class="nav">
-  <div class="logo">
-    <span class="logo-icon">𓉐</span>
-    <h2>NMEC</h2>
-    <span class="logo-line"></span>
-    <p>NATIONAL MUSEUM OF<br>EGYPTIAN CIVILIZATION</p>
-  </div>
-  <nav class="links">
-    <a href="index.html#home">Home</a>
-    <a href="index.html#eras">About</a>
-    <a href="index.html#artifacts">Artifacts</a>
-    <a href="#visit">Contact</a>
-    <a href="index.html#gallery">Gallery</a>
-    <a href="#visit">Visit</a>
-  </nav>
-  <div class="nav-right">
-    <span class="search">⌕</span>
-    <span class="lang">EN / AR</span>
-    <a class="btn nav-visit" href="#visit">PLAN YOUR VISIT</a>
-  </div>
-</header>
-
-<section class="art-page">
-
-  <div class="thumbs">
-    <img class="on" src="img/artifact4-front.png" alt="Front view" data-orbit="0deg 78deg auto">
-    <img src="img/artifact4-side.png" alt="Side view" data-orbit="90deg 78deg auto">
-    <img src="img/artifact4-back.png" alt="Back view" data-orbit="200deg 78deg auto">
-  </div>
-
-  <div class="art-arch">
-    <div class="sparks"></div>
-    <div class="pedestal"><span class="ring"></span><span class="ring r2"></span></div>
-    <div class="shadow"></div>
-
-    <div class="stage">
-      <div class="model-wrap">
-        <model-viewer id="mainModel"
-          src="img/artifact4.glb"
-          poster="img/artifact4-front.png"
-          alt="3D model of the Statue of Akhenaten"
-          camera-controls
-          auto-rotate
-          auto-rotate-delay="1200"
-          rotation-per-second="20deg"
-          camera-orbit="0deg 78deg auto"
-          field-of-view="28deg"
-          min-field-of-view="18deg"
-          max-field-of-view="40deg"
-          interaction-prompt="none"
-          shadow-intensity="1.2"
-          shadow-softness="1"
-          exposure="1.05"
-          touch-action="pan-y"
-          loading="eager"
-          reveal="auto"
-          disable-pan>
-        </model-viewer>
-        <img id="fallbackImg" class="fallback-img" src="img/artifact4-front.png" alt="Statue of Akhenaten">
-      </div>
-    </div>
-
-    <div class="hint"><span>↻</span> 360°</div>
-  </div>
-
-  <div class="pager">
-    <a class="prev" href="artifact3.html">‹ Previous</a>
-    <span class="count">04 / 05</span>
-    <a class="next" href="artifact5.html">Next ›</a>
-  </div>
-
-  <div class="art-info">
-    <span class="artifact-tag">✦ ANCIENT EGYPT</span>
-    <h1>The Statue of<br>Akhenaten</h1>
-    <p class="sub">A Revolutionary King</p>
-    <div class="line"></div>
-    <p class="info-p">A limestone statue of King Akhenaten, one of the most famous pharaohs of the 18th Dynasty. He introduced new religious ideas and is known for his unique artistic style.</p>
-
-    <div class="facts">
-      <div class="fact"><span class="fact-icon">♛</span><strong>PERIOD</strong><p>18th Dynasty</p></div>
-      <div class="fact"><span class="fact-icon">◇</span><strong>MATERIAL</strong><p>Limestone</p></div>
-      <div class="fact"><span class="fact-icon">↕</span><strong>HEIGHT</strong><p>65 cm</p></div>
-      <div class="fact"><span class="fact-icon">▦</span><strong>REIGN</strong><p>1353–1336 BC</p></div>
-    </div>
-
-    <div class="btns">
-      <button class="btn grad" id="view3dBtn">View in 3D ↗</button>
-      <button class="btn outline" id="favBtn">♡ Add to Favorites</button>
-    </div>
-
-    <div class="about-section">
-      <h2>About This Artifact</h2>
-      <div class="line"></div>
-      <p class="about-p">A distinctive statue with stylized features, including the oval face, long neck, and slim physique, which reflect the artistic changes during Akhenaten's reign. It represents a major shift in Egyptian art and religion, focusing on the worship of the sun disk Aten.<span id="moreText"> The statue shows the king with soft, curved lines unlike the strict style used by earlier pharaohs.</span></p>
-      <button class="read" id="readBtn">Read More ⌄</button>
-    </div>
-  </div>
-
-</section>
-
-<div class="model-overlay" id="modelOverlay">
-  <div class="model-box">
-    <button class="model-close" id="closeModel" aria-label="Close">✕</button>
-    <h2>Explore in 3D</h2>
-    <p>Drag to rotate · scroll to zoom · tap the AR icon to place it in your room</p>
-    <model-viewer id="bigModel"
-      data-src="img/artifact4.glb"
-      camera-controls auto-rotate
-      ar ar-modes="webxr scene-viewer quick-look"
-      shadow-intensity="1" exposure="1.05">
-    </model-viewer>
-  </div>
+<div class="logo" onclick="location.href='index.html'">
+<span class="logo-icon">
+<svg width="28" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2">
+<path d="M3 9L16 2L29 9H3ZM5 12H27M7 12V26M13 12V26M19 12V26M25 12V26M3 27H29M2 30H30"/>
+</svg>
+</span>
+<h2>NMEC</h2>
+<span class="logo-line"></span>
+<p>NATIONAL MUSEUM OF<br>EGYPTIAN CIVILIZATION</p>
 </div>
-
+<nav class="links" id="links">
+<a href="index.html#home">Home</a>
+<a href="index.html#eras">About</a>
+<a href="artifacts.html">Artifacts</a>
+<a href="#visit">Contact</a>
+<a href="index.html#gallery">Gallery</a>
+<a href="#visit">Visit</a>
+</nav>
+<div class="nav-right">
+<span class="search" onclick="location.href='artifacts.html#filters'">
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+<circle cx="10" cy="10" r="6"/>
+<path d="M15 15L21 21"/>
+</svg>
+</span>
+<span class="lang"><b id="english">EN</b> / <b id="arabic">AR</b></span>
+<a class="btn nav-visit" href="https://nmec.gov.eg/" target="_blank" rel="noopener">PLAN YOUR VISIT</a>
+<button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+</div>
+</header>
+<section class="art-page">
+<div class="thumbs">
+<button class="on angle-thumb" data-orbit="0deg 78deg auto">
+<model-viewer src="img/mosque_pulpit_minbar.glb" camera-orbit="0deg 78deg auto" interaction-prompt="none" loading="lazy"></model-viewer>
+<span>Front</span>
+</button>
+<button class="angle-thumb" data-orbit="90deg 78deg auto">
+<model-viewer src="img/mosque_pulpit_minbar.glb" camera-orbit="90deg 78deg auto" interaction-prompt="none" loading="lazy"></model-viewer>
+<span>Side</span>
+</button>
+<button class="angle-thumb" data-orbit="180deg 78deg auto">
+<model-viewer src="img/mosque_pulpit_minbar.glb" camera-orbit="180deg 78deg auto" interaction-prompt="none" loading="lazy"></model-viewer>
+<span>Back</span>
+</button>
+</div>
+<div class="art-arch">
+<div class="sparks"></div>
+<div class="pedestal">
+<span class="ring"></span>
+<span class="ring r2"></span>
+</div>
+<div class="shadow"></div>
+<div class="stage">
+<div class="model-wrap">
+<model-viewer id="mainModel"
+src="img/mosque_pulpit_minbar.glb"
+alt="Islamic Mosque Pulpit"
+camera-controls
+auto-rotate
+auto-rotate-delay="1200"
+rotation-per-second="18deg"
+camera-orbit="0deg 78deg auto"
+field-of-view="28deg"
+min-field-of-view="18deg"
+max-field-of-view="40deg"
+interaction-prompt="none"
+shadow-intensity="1.2"
+shadow-softness="1"
+exposure="1.05"
+touch-action="pan-y"
+loading="eager"
+reveal="auto"
+disable-pan
+ar
+ar-modes="webxr scene-viewer quick-look">
+<button slot="ar-button" hidden></button>
+</model-viewer>
+<p id="fallbackImg" class="fallback-img" hidden>Unable to load the 3D model. Please reload the page.</p>
+</div>
+</div>
+<div class="hint"><span>↻</span> 360°</div>
+<div class="card-model-controls">
+<button id="rotateBtn" title="Pause rotation">Ⅱ</button>
+<button id="resetBtn" title="Reset view">↻</button>
+<button id="zoomIn" title="Zoom in">+</button>
+<button id="zoomOut" title="Zoom out">−</button>
+</div>
+</div>
+<div class="pager">
+<a class="prev" href="card3.html">‹ Previous</a>
+<span class="count">04 / 05</span>
+<a class="next" href="card5.html">Next ›</a>
+</div>
+<div class="art-info">
+<span class="artifact-tag">✦ ISLAMIC EGYPT</span>
+<h1>The Mosque<br>Pulpit</h1>
+<p class="sub">The Beauty of Islamic Craftsmanship</p>
+<div class="line"></div>
+<p class="info-p">A traditional Islamic mosque pulpit, known as a minbar, reflecting the beauty of Islamic architecture, decorative arts and skilled craftsmanship.</p>
+<div class="facts">
+<div class="fact">
+<span class="fact-icon">♛</span>
+<strong>PERIOD</strong>
+<p>Islamic Period</p>
+</div>
+<div class="fact">
+<span class="fact-icon">◇</span>
+<strong>TYPE</strong>
+<p>Minbar</p>
+</div>
+<div class="fact">
+<span class="fact-icon">↕</span>
+<strong>STYLE</strong>
+<p>Islamic Art</p>
+</div>
+<div class="fact">
+<span class="fact-icon">▦</span>
+<strong>FUNCTION</strong>
+<p>Religious</p>
+</div>
+</div>
+<div class="btns">
+<button class="btn grad" id="view3dBtn">View in 3D ↗</button>
+<button class="btn outline" id="favBtn">♡ Add to Favorites</button>
+</div>
+<div class="about-section">
+<h2>About This Artifact</h2>
+<div class="line"></div>
+<p class="about-p">The minbar is an important architectural element inside a mosque. It is traditionally used by the imam to deliver sermons during Friday prayers.<span id="moreText" hidden> Islamic minbars often feature geometric patterns and carefully crafted decorative elements that reflect the artistic traditions of their time.</span></p>
+<button class="read" id="readBtn">Read More ⌄</button>
+</div>
+<div class="xr-buttons">
+<button class="btn grad" id="arBtn">
+<svg width="20" height="20" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5">
+<path d="M3 12V3H12M20 3H29V12M29 20V29H20M12 29H3V20M16 8L23 12V20L16 24L9 20V12L16 8Z"/>
+</svg>
+<span>View in AR</span>
+</button>
+<button class="btn outline" id="vrBtn">
+<svg width="24" height="20" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.5">
+<rect x="2" y="4" width="28" height="16" rx="5"/>
+<circle cx="10" cy="12" r="4"/>
+<circle cx="22" cy="12" r="4"/>
+<path d="M14 12H18"/>
+</svg>
+<span>Explore in VR</span>
+</button>
+</div>
+</div>
+</section>
+<section class="artifact-story" id="story">
+<div class="story-background">
+<img class="dynamic-image" data-image="Ancient Egyptian Sarcophagus Relief" alt="">
+</div>
+<div class="story-picture scroll-reveal">
+<div class="story-circle"></div>
+<model-viewer id="storyModel"
+src="img/mosque_pulpit_minbar.glb"
+alt="Islamic Mosque Pulpit"
+camera-orbit="35deg 80deg auto"
+field-of-view="30deg"
+auto-rotate
+rotation-per-second="8deg"
+shadow-intensity="1"
+exposure="1.05"
+interaction-prompt="none"
+loading="lazy">
+</model-viewer>
+<span class="story-number">04</span>
+<div class="story-decoration">✦</div>
+</div>
+<div class="story-content scroll-reveal">
+<p class="tag">BEHIND THE ARTIFACT</p>
+<h2>THE BEAUTY<br><span>OF ISLAMIC ART</span></h2>
+<div class="line"></div>
+<p>The minbar has played an important role in Islamic religious architecture for centuries. It combines a practical religious function with artistic expression.</p>
+<p>Traditional Islamic craftsmanship is known for its geometric compositions, decorative patterns and attention to detail.</p>
+<div class="story-facts">
+<div>
+<h3 class="animated-number" data-number="3">3</h3>
+<p>Details to Explore</p>
+</div>
+<div>
+<h3>Islamic</h3>
+<p>Historical Period</p>
+</div>
+</div>
+<button class="btn grad" id="storyBtn">Discover the Details →</button>
+</div>
+</section>
+<section class="artifact-discover" id="discover">
+<div class="discover-heading scroll-reveal">
+<p class="tag">A CLOSER LOOK</p>
+<h2>DISCOVER THE<br><span>ISLAMIC DETAILS</span></h2>
+<p>Explore the architectural forms, decorative patterns and craftsmanship of the mosque pulpit.</p>
+</div>
+<div class="discover-content">
+<div class="discover-model scroll-reveal">
+<div class="discover-arch"></div>
+<div class="discover-light"></div>
+<model-viewer id="detailModel"
+src="img/mosque_pulpit_minbar.glb"
+alt="Interactive Islamic Mosque Pulpit"
+camera-controls
+auto-rotate
+rotation-per-second="12deg"
+camera-orbit="0deg 78deg auto"
+field-of-view="28deg"
+min-field-of-view="15deg"
+max-field-of-view="45deg"
+shadow-intensity="1"
+shadow-softness="1"
+exposure="1.05"
+interaction-prompt="none"
+ar
+ar-modes="webxr scene-viewer quick-look"
+touch-action="pan-y"
+loading="lazy">
+<button slot="ar-button" hidden></button>
+</model-viewer>
+<div class="discover-platform"></div>
+<div class="discover-controls">
+<button id="detailRotate" title="Pause rotation">Ⅱ</button>
+<button id="detailReset" title="Reset view">↻</button>
+<button id="detailPlus" title="Zoom in">+</button>
+<button id="detailMinus" title="Zoom out">−</button>
+</div>
+</div>
+<div class="discover-options scroll-reveal">
+<button class="discover-option active" data-detail="0">
+<span>01</span>
+<div>
+<h3>Geometric Patterns</h3>
+<p>Discover Islamic decorative traditions.</p>
+</div>
+<span>→</span>
+</button>
+<button class="discover-option" data-detail="1">
+<span>02</span>
+<div>
+<h3>Architectural Structure</h3>
+<p>Explore the shape of the minbar.</p>
+</div>
+<span>→</span>
+</button>
+<button class="discover-option" data-detail="2">
+<span>03</span>
+<div>
+<h3>Traditional Craftsmanship</h3>
+<p>Examine the artifact from another angle.</p>
+</div>
+<span>→</span>
+</button>
+<div class="discover-description">
+<h3 id="discoverTitle">Geometric Patterns</h3>
+<p id="discoverText">Geometric patterns are an important part of traditional Islamic decorative art.</p>
+</div>
+<div class="experience-buttons">
+<button class="btn grad" id="discoverAR">Experience in AR →</button>
+<button class="btn outline" id="discoverVR">Explore in VR</button>
+</div>
+</div>
+</div>
+<div class="discover-bottom scroll-reveal">
+<a href="card3.html">‹ Previous Artifact</a>
+<span>04 / 05</span>
+<a href="card5.html">Next Artifact →</a>
+</div>
+</section>
+<div class="model-overlay" id="modelOverlay">
+<div class="model-box">
+<button class="model-close" id="closeModel" aria-label="Close">✕</button>
+<h2>Explore in 3D</h2>
+<p>Drag to rotate · Scroll to zoom · View in AR</p>
+<model-viewer id="bigModel"
+data-src="img/mosque_pulpit_minbar.glb"
+alt="Mosque Pulpit"
+camera-controls
+auto-rotate
+camera-orbit="0deg 78deg auto"
+field-of-view="28deg"
+shadow-intensity="1"
+exposure="1.05"
+ar
+ar-modes="webxr scene-viewer quick-look">
+</model-viewer>
+</div>
+</div>
+<dialog class="info-box" id="infoBox">
+<button class="info-close" id="closeInfo">×</button>
+<h2 id="infoTitle"></h2>
+<p id="infoText"></p>
+<button class="btn grad" id="doneInfo">Close</button>
+</dialog>
 <footer id="visit">
-  <div class="footer-col footer-about">
-    <div class="logo"><span class="logo-icon">𓉐</span><h2>NMEC</h2></div>
-    <p>One museum, three eras — the continuous story of Egyptian civilization in Fustat, Old Cairo.</p>
-  </div>
-  <div class="footer-col">
-    <h4>Quick Links</h4>
-    <a href="index.html">Home</a>
-    <a href="index.html#artifacts">Artifacts</a>
-    <a href="#visit">Visit</a>
-    <a href="index.html#eras">About</a>
-    <a href="#visit">Contact</a>
-  </div>
-  <div class="footer-col">
-    <h4>Visit</h4>
-    <p>Opening Hours</p><p>Tickets</p><p>How to Get Here</p><p>Museum Map</p><p>Accessibility</p>
-  </div>
-  <div class="footer-col">
-    <h4>Follow Us</h4>
-    <div class="social"><span>◎</span><span>f</span><span>▶</span></div>
-  </div>
-  <div class="footer-bottom">
-    <span>© 2024 National Museum of Egyptian Civilization. All rights reserved.</span>
-    <span>Privacy Policy | Terms of Use</span>
-  </div>
+<div class="footer-col footer-about">
+<div class="logo">
+<span class="logo-icon">
+<svg width="28" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2">
+<path d="M3 9L16 2L29 9H3ZM5 12H27M7 12V26M13 12V26M19 12V26M25 12V26M3 27H29M2 30H30"/>
+</svg>
+</span>
+<h2>NMEC</h2>
+</div>
+<p>One museum, three eras — the continuous story of Egyptian civilization in Fustat, Old Cairo.</p>
+</div>
+<div class="footer-col">
+<h4>Quick Links</h4>
+<a href="index.html">Home</a>
+<a href="artifacts.html">Artifacts</a>
+<a href="#visit">Visit</a>
+<a href="index.html#eras">About</a>
+<a href="https://nmec.gov.eg/" target="_blank" rel="noopener">Contact</a>
+</div>
+<div class="footer-col">
+<h4>Visit</h4>
+<a href="https://nmec.gov.eg/" target="_blank" rel="noopener">Opening Hours</a>
+<a href="https://nmec.gov.eg/" target="_blank" rel="noopener">Tickets</a>
+<a href="https://www.google.com/maps/search/?api=1&query=National+Museum+of+Egyptian+Civilization" target="_blank" rel="noopener">How to Get Here</a>
+<a href="https://nmec.gov.eg/" target="_blank" rel="noopener">Museum Map</a>
+<a href="https://nmec.gov.eg/" target="_blank" rel="noopener">Accessibility</a>
+</div>
+<div class="footer-col">
+<h4>Follow Us</h4>
+<div class="social">
+<a href="https://www.instagram.com/nmecmuseum/" target="_blank" rel="noopener" aria-label="Instagram">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+<rect x="3" y="3" width="18" height="18" rx="5"/>
+<circle cx="12" cy="12" r="4"/>
+<circle cx="17.5" cy="6.5" r="1"/>
+</svg>
+</a>
+<a href="https://www.facebook.com/NMECmuseum/" target="_blank" rel="noopener" aria-label="Facebook">f</a>
+<a href="https://www.youtube.com/results?search_query=NMEC+Museum" target="_blank" rel="noopener" aria-label="YouTube">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+<rect x="2" y="5" width="20" height="14" rx="4"/>
+<path d="M10 9L16 12L10 15Z"/>
+</svg>
+</a>
+</div>
+</div>
+<div class="footer-bottom">
+<span>© 2024 National Museum of Egyptian Civilization. All rights reserved.</span>
+<span>Privacy Policy | Terms of Use</span>
+</div>
 </footer>
-
+<button class="back-top" id="backTop" aria-label="Back to top">↑</button>
 <script>
-(function () {
-  'use strict';
-
-  var body = document.body;
-  var id = body.dataset.id || '1';
-  var $ = function (s, r) { return (r || document).querySelector(s); };
-  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  var arch = $('.art-arch');
-  var stage = $('.stage');
-  var mv = $('#mainModel');
-  var fallback = $('#fallbackImg');
-  var hint = $('.hint');
-  var thumbs = $$('.thumbs img');
-  var modelFailed = false;
-  var resumeTimer;
-
-  /* ---------- floating gold sparkles ---------- */
-  var sparks = $('.sparks');
-  if (sparks && !reduced) {
-    for (var i = 0; i < 12; i++) {
-      var s = document.createElement('span');
-      var size = 3 + Math.random() * 6;
-      s.className = 'spark';
-      s.style.width = s.style.height = size + 'px';
-      s.style.left = (10 + Math.random() * 80) + '%';
-      s.style.setProperty('--dx', (Math.random() * 6 - 3) + 'vw');
-      s.style.animationDuration = (6 + Math.random() * 6) + 's';
-      s.style.animationDelay = (Math.random() * 8) + 's';
-      sparks.appendChild(s);
-    }
-  }
-
-  /* ---------- 3D model (main statue) ---------- */
-  function hideHint() { if (hint) hint.classList.add('gone'); }
-
-  if (mv) {
-    mv.addEventListener('error', function () {
-      modelFailed = true;
-      mv.style.display = 'none';
-      if (fallback) fallback.style.display = 'block';
-      hideHint();
-    });
-    mv.addEventListener('camera-change', function (e) {
-      if (e.detail && e.detail.source === 'user-interaction') hideHint();
-    });
-  }
-
-  /* ---------- thumbnails = camera angles ---------- */
-  thumbs.forEach(function (t) {
-    t.addEventListener('click', function () {
-      thumbs.forEach(function (x) { x.classList.remove('on'); });
-      t.classList.add('on');
-
-      if (mv && !modelFailed) {
-        mv.autoRotate = false;
-        mv.cameraOrbit = t.dataset.orbit || '0deg 78deg auto';
-        clearTimeout(resumeTimer);
-        resumeTimer = setTimeout(function () { mv.autoRotate = true; }, 5000);
-      } else if (fallback) {
-        fallback.style.opacity = 0;
-        setTimeout(function () { fallback.src = t.src; fallback.style.opacity = 1; }, 220);
-      }
-    });
-  });
-
-  /* ---------- subtle 3D tilt that follows the mouse ---------- */
-  if (arch && stage && !reduced) {
-    arch.addEventListener('pointermove', function (e) {
-      if (e.pointerType === 'touch') return;
-      var r = arch.getBoundingClientRect();
-      var px = (e.clientX - r.left) / r.width - 0.5;
-      var py = (e.clientY - r.top) / r.height - 0.5;
-      stage.style.transform = 'rotateY(' + (px * 8) + 'deg) rotateX(' + (-py * 5) + 'deg)';
-    });
-    arch.addEventListener('pointerleave', function () {
-      stage.style.transform = '';
-    });
-  }
-
-  /* ---------- favorites (remembered per artifact) ---------- */
-  var favBtn = $('#favBtn');
-  var favKey = 'nmec-fav-' + id;
-  var OFF = '♡ Add to Favorites';
-  var ON = '♥ Added to Favorites';
-
-  function readFav() { try { return localStorage.getItem(favKey) === '1'; } catch (e) { return false; } }
-  function saveFav(v) { try { localStorage.setItem(favKey, v ? '1' : '0'); } catch (e) {} }
-  function paintFav(v) {
-    favBtn.innerHTML = v ? ON : OFF;
-    favBtn.classList.toggle('active', v);
-  }
-
-  if (favBtn) {
-    paintFav(readFav());
-    favBtn.addEventListener('click', function () {
-      var v = !favBtn.classList.contains('active');
-      paintFav(v);
-      saveFav(v);
-      favBtn.classList.remove('pop');
-      void favBtn.offsetWidth;
-      favBtn.classList.add('pop');
-    });
-  }
-
-  /* ---------- read more / less ---------- */
-  var readBtn = $('#readBtn');
-  var moreText = $('#moreText');
-  if (readBtn && moreText) {
-    readBtn.addEventListener('click', function () {
-      var open = moreText.classList.toggle('show');
-      readBtn.innerHTML = open ? 'Read Less ⌃' : 'Read More ⌄';
-    });
-  }
-
-  /* ---------- fullscreen 3D viewer ---------- */
-  var overlay = $('#modelOverlay');
-  var big = $('#bigModel');
-  var openBtn = $('#view3dBtn');
-  var closeBtn = $('#closeModel');
-
-  function openOverlay() {
-    if (big && !big.getAttribute('src')) big.setAttribute('src', big.dataset.src);
-    overlay.classList.add('open');
-    body.classList.add('noscroll');
-    closeBtn.focus();
-  }
-  function closeOverlay() {
-    overlay.classList.remove('open');
-    body.classList.remove('noscroll');
-    openBtn.focus();
-  }
-
-  if (overlay && openBtn && closeBtn) {
-    openBtn.addEventListener('click', openOverlay);
-    closeBtn.addEventListener('click', closeOverlay);
-    overlay.addEventListener('click', function (e) { if (e.target === overlay) closeOverlay(); });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && overlay.classList.contains('open')) closeOverlay();
-    });
-  }
-})();
+let body=document.body;
+let id=body.dataset.id;
+let arch=document.querySelector(".art-arch");
+let stage=document.querySelector(".stage");
+let mv=document.getElementById("mainModel");
+let fallback=document.getElementById("fallbackImg");
+let hint=document.querySelector(".hint");
+let thumbs=document.querySelectorAll(".angle-thumb");
+let reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let modelFailed=false;
+let resumeTimer;
+let sparks=document.querySelector(".sparks");
+if(!reduced){
+for(let i=0;i<18;i++){
+let spark=document.createElement("span");
+let size=3+Math.random()*6;
+spark.className="spark";
+spark.style.width=size+"px";
+spark.style.height=size+"px";
+spark.style.left=(10+Math.random()*80)+"%";
+spark.style.setProperty("--dx",(Math.random()*6-3)+"vw");
+spark.style.animationDuration=(6+Math.random()*6)+"s";
+spark.style.animationDelay=(Math.random()*8)+"s";
+sparks.appendChild(spark);
+}
+}
+mv.addEventListener("error",function(){
+modelFailed=true;
+mv.style.display="none";
+fallback.hidden=false;
+hint.classList.add("gone");
+});
+mv.addEventListener("camera-change",function(e){
+if(e.detail&&e.detail.source==="user-interaction"){
+hint.classList.add("gone");
+}
+});
+let rotateBtn=document.getElementById("rotateBtn");
+thumbs.forEach(function(t){
+t.onclick=function(){
+thumbs.forEach(function(x){
+x.classList.remove("on");
+});
+t.classList.add("on");
+if(!modelFailed){
+mv.autoRotate=false;
+rotateBtn.innerText="▷";
+mv.cameraOrbit=t.dataset.orbit;
+clearTimeout(resumeTimer);
+if(!reduced){
+resumeTimer=setTimeout(function(){
+mv.autoRotate=true;
+rotateBtn.innerText="Ⅱ";
+},5000);
+}
+}
+};
+});
+if(!reduced){
+arch.addEventListener("pointermove",function(e){
+if(e.pointerType==="touch"){
+return;
+}
+let r=arch.getBoundingClientRect();
+let px=(e.clientX-r.left)/r.width-0.5;
+let py=(e.clientY-r.top)/r.height-0.5;
+stage.style.transform="rotateY("+(px*8)+"deg) rotateX("+(-py*5)+"deg)";
+arch.style.setProperty("--mouse-x",(px+0.5)*100+"%");
+arch.style.setProperty("--mouse-y",(py+0.5)*100+"%");
+});
+arch.addEventListener("pointerleave",function(){
+stage.style.transform="";
+});
+}
+rotateBtn.onclick=function(){
+clearTimeout(resumeTimer);
+mv.autoRotate=!mv.autoRotate;
+rotateBtn.innerText=mv.autoRotate?"Ⅱ":"▷";
+};
+let zoom=28;
+document.getElementById("resetBtn").onclick=function(){
+clearTimeout(resumeTimer);
+zoom=28;
+mv.cameraOrbit="0deg 78deg auto";
+mv.fieldOfView="28deg";
+if(mv.loaded){
+mv.resetTurntableRotation();
+mv.jumpCameraToGoal();
+}
+};
+document.getElementById("zoomIn").onclick=function(){
+zoom=Math.max(18,zoom-3);
+mv.fieldOfView=zoom+"deg";
+};
+document.getElementById("zoomOut").onclick=function(){
+zoom=Math.min(40,zoom+3);
+mv.fieldOfView=zoom+"deg";
+};
+let favBtn=document.getElementById("favBtn");
+let favKey="nmec-fav-"+id;
+let language="en";
+function paintFav(value){
+favBtn.classList.toggle("active",value);
+if(language==="ar"){
+favBtn.innerText=value?"♥ تمت الإضافة للمفضلة":"♡ أضف للمفضلة";
+}else{
+favBtn.innerText=value?"♥ Added to Favorites":"♡ Add to Favorites";
+}
+}
+try{
+paintFav(localStorage.getItem(favKey)==="1");
+}catch(e){
+paintFav(false);
+}
+favBtn.onclick=function(){
+let value=!favBtn.classList.contains("active");
+paintFav(value);
+try{
+localStorage.setItem(favKey,value?"1":"0");
+}catch(e){}
+favBtn.classList.remove("pop");
+void favBtn.offsetWidth;
+favBtn.classList.add("pop");
+};
+let readBtn=document.getElementById("readBtn");
+let moreText=document.getElementById("moreText");
+readBtn.onclick=function(){
+let open=moreText.classList.toggle("show");
+moreText.hidden=!open;
+if(language==="ar"){
+readBtn.innerText=open?"عرض أقل ⌃":"اقرأ المزيد ⌄";
+}else{
+readBtn.innerText=open?"Read Less ⌃":"Read More ⌄";
+}
+};
+let overlay=document.getElementById("modelOverlay");
+let big=document.getElementById("bigModel");
+let openBtn=document.getElementById("view3dBtn");
+let closeBtn=document.getElementById("closeModel");
+function openOverlay(){
+if(!big.getAttribute("src")){
+big.setAttribute("src",big.dataset.src);
+}
+big.autoRotate=!reduced;
+overlay.classList.add("open");
+body.classList.add("noscroll");
+closeBtn.focus();
+}
+function closeOverlay(){
+overlay.classList.remove("open");
+body.classList.remove("noscroll");
+big.autoRotate=false;
+openBtn.focus();
+}
+openBtn.onclick=openOverlay;
+closeBtn.onclick=closeOverlay;
+overlay.onclick=function(e){
+if(e.target===overlay){
+closeOverlay();
+}
+};
+document.addEventListener("keydown",function(e){
+if(e.key==="Escape"&&overlay.classList.contains("open")){
+closeOverlay();
+}
+});
+let infoBox=document.getElementById("infoBox");
+function showInfo(title,text){
+document.getElementById("infoTitle").innerText=title;
+document.getElementById("infoText").innerText=text;
+infoBox.showModal();
+}
+document.getElementById("closeInfo").onclick=function(){
+infoBox.close();
+};
+document.getElementById("doneInfo").onclick=function(){
+infoBox.close();
+};
+async function openAR(model){
+if(model.canActivateAR){
+try{
+await model.activateAR();
+}catch(e){
+showInfo("AR Experience","Please check your device and camera permissions.");
+}
+}else{
+showInfo("View in Your Space","Open this website using HTTPS on a compatible mobile or tablet device to experience augmented reality.");
+}
+}
+document.getElementById("arBtn").onclick=function(){
+openAR(mv);
+};
+document.getElementById("vrBtn").onclick=function(){
+location.href="vr.html?id=4";
+};
+document.getElementById("storyBtn").onclick=function(){
+document.getElementById("discover").scrollIntoView({behavior:reduced?"auto":"smooth"});
+};
+let detailModel=document.getElementById("detailModel");
+let detailOptions=document.querySelectorAll(".discover-option");
+let detailTitle=document.getElementById("discoverTitle");
+let detailText=document.getElementById("discoverText");
+let detailZoom=28;
+let detailData=[
+{
+title:"Geometric Patterns",
+titleAr:"الزخارف الهندسية",
+text:"Geometric patterns are an important part of traditional Islamic decorative art.",
+textAr:"تعتبر الزخارف الهندسية جزءاً مهماً من الفنون الإسلامية التقليدية.",
+orbit:"0deg 70deg auto",
+zoom:20
+},
+{
+title:"Architectural Structure",
+titleAr:"التصميم المعماري",
+text:"The minbar combines religious function with architectural design.",
+textAr:"يجمع المنبر بين الوظيفة الدينية والتصميم المعماري.",
+orbit:"90deg 85deg auto",
+zoom:24
+},
+{
+title:"Traditional Craftsmanship",
+titleAr:"الحرفية التقليدية",
+text:"Explore the forms and decorative details from different perspectives.",
+textAr:"استكشف الأشكال والتفاصيل الزخرفية من زوايا مختلفة.",
+orbit:"180deg 78deg auto",
+zoom:28
+}
+];
+let detailRotate=document.getElementById("detailRotate");
+let selectedDetail=0;
+function showDetail(index){
+selectedDetail=index;
+let item=detailData[index];
+detailOptions.forEach(function(option){
+option.classList.toggle("active",Number(option.dataset.detail)===index);
+});
+detailModel.autoRotate=false;
+detailRotate.innerText="▷";
+detailModel.cameraOrbit=item.orbit;
+detailZoom=item.zoom;
+detailModel.fieldOfView=detailZoom+"deg";
+detailTitle.innerText=language==="ar"?item.titleAr:item.title;
+detailText.innerText=language==="ar"?item.textAr:item.text;
+let description=document.querySelector(".discover-description");
+description.classList.remove("change");
+void description.offsetWidth;
+description.classList.add("change");
+}
+detailOptions.forEach(function(option){
+option.onclick=function(){
+showDetail(Number(option.dataset.detail));
+};
+});
+detailRotate.onclick=function(){
+detailModel.autoRotate=!detailModel.autoRotate;
+detailRotate.innerText=detailModel.autoRotate?"Ⅱ":"▷";
+};
+document.getElementById("detailReset").onclick=function(){
+detailZoom=28;
+detailModel.cameraOrbit="0deg 78deg auto";
+detailModel.fieldOfView="28deg";
+if(detailModel.loaded){
+detailModel.resetTurntableRotation();
+detailModel.jumpCameraToGoal();
+}
+};
+document.getElementById("detailPlus").onclick=function(){
+detailZoom=Math.max(15,detailZoom-3);
+detailModel.fieldOfView=detailZoom+"deg";
+};
+document.getElementById("detailMinus").onclick=function(){
+detailZoom=Math.min(45,detailZoom+3);
+detailModel.fieldOfView=detailZoom+"deg";
+};
+document.getElementById("discoverAR").onclick=function(){
+openAR(detailModel);
+};
+document.getElementById("discoverVR").onclick=function(){
+location.href="vr.html?id=4";
+};
+let revealItems=document.querySelectorAll(".scroll-reveal");
+let observer=new IntersectionObserver(function(entries){
+entries.forEach(function(entry){
+if(entry.isIntersecting){
+entry.target.classList.add("visible");
+observer.unobserve(entry.target);
+}
+});
+},{threshold:0.1});
+revealItems.forEach(function(item){
+observer.observe(item);
+});
+let numbers=document.querySelectorAll(".animated-number");
+let numberObserver=new IntersectionObserver(function(entries){
+entries.forEach(function(entry){
+if(entry.isIntersecting){
+let number=entry.target;
+let end=Number(number.dataset.number);
+let current=0;
+if(reduced){
+number.innerText=end;
+}else{
+let timer=setInterval(function(){
+current++;
+number.innerText=current<10?"0"+current:current;
+if(current>=end){
+clearInterval(timer);
+}
+},200);
+}
+numberObserver.unobserve(number);
+}
+});
+},{threshold:0.5});
+numbers.forEach(function(number){
+numberObserver.observe(number);
+});
+let story=document.querySelector(".artifact-story");
+let storyModel=document.getElementById("storyModel");
+let storyBg=document.querySelector(".story-background");
+window.addEventListener("scroll",function(){
+if(reduced){
+return;
+}
+let rect=story.getBoundingClientRect();
+if(rect.top<window.innerHeight&&rect.bottom>0){
+let move=(window.innerHeight/2-rect.top-rect.height/2)*0.07;
+storyModel.style.transform="translateY("+move+"px)";
+storyBg.style.transform="translateY("+(move*0.5)+"px)";
+}
+},{passive:true});
+function loadImage(element,name){
+let extensions=[".png",".jpg",".jpeg",".webp",".jfif"];
+let index=0;
+element.onerror=function(){
+index++;
+if(index<extensions.length){
+element.src="img/"+name+extensions[index];
+}else{
+element.onerror=null;
+element.hidden=true;
+}
+};
+element.src="img/"+name+extensions[index];
+}
+document.querySelectorAll(".dynamic-image").forEach(function(image){
+loadImage(image,image.dataset.image);
+});
+let menuBtn=document.getElementById("menuBtn");
+let links=document.getElementById("links");
+menuBtn.onclick=function(){
+links.classList.toggle("active");
+};
+document.querySelectorAll(".links a").forEach(function(link){
+link.onclick=function(){
+links.classList.remove("active");
+};
+});
+let backTop=document.getElementById("backTop");
+window.addEventListener("scroll",function(){
+backTop.classList.toggle("show",window.scrollY>500);
+});
+backTop.onclick=function(){
+window.scrollTo({top:0,behavior:reduced?"auto":"smooth"});
+};
+let modelObserver=new IntersectionObserver(function(entries){
+entries.forEach(function(entry){
+if(!entry.isIntersecting||reduced){
+entry.target.autoRotate=false;
+if(entry.target===mv){
+clearTimeout(resumeTimer);
+rotateBtn.innerText="▷";
+}
+if(entry.target===detailModel){
+detailRotate.innerText="▷";
+}
+}else if(entry.target===storyModel){
+storyModel.autoRotate=true;
+}
+});
+},{threshold:0.1});
+modelObserver.observe(mv);
+modelObserver.observe(detailModel);
+modelObserver.observe(storyModel);
+if(reduced){
+mv.removeAttribute("auto-rotate");
+detailModel.removeAttribute("auto-rotate");
+storyModel.removeAttribute("auto-rotate");
+rotateBtn.innerText="▷";
+detailRotate.innerText="▷";
+}
+let translations=[
+[".art-info h1","The Mosque<br>Pulpit","منبر<br>المسجد"],
+[".art-info .sub","The Beauty of Islamic Craftsmanship","جمال الحرفية الإسلامية"],
+[".art-info .artifact-tag","✦ ISLAMIC EGYPT","✦ مصر الإسلامية"],
+[".art-info .info-p","A traditional Islamic mosque pulpit, known as a minbar, reflecting the beauty of Islamic architecture, decorative arts and skilled craftsmanship.","منبر إسلامي تقليدي يعكس جمال العمارة الإسلامية والفنون الزخرفية والحرفية."],
+[".about-section h2","About This Artifact","عن القطعة الأثرية"],
+[".story-content h2","THE BEAUTY<br><span>OF ISLAMIC ART</span>","جمال<br><span>الفن الإسلامي</span>"],
+[".discover-heading h2","DISCOVER THE<br><span>ISLAMIC DETAILS</span>","اكتشف<br><span>التفاصيل الإسلامية</span>"],
+["#view3dBtn","View in 3D ↗","عرض ثلاثي الأبعاد ↗"],
+["#storyBtn","Discover the Details →","اكتشف التفاصيل →"],
+["#discoverAR","Experience in AR →","جرب الواقع المعزز →"],
+["#discoverVR","Explore in VR","استكشف الواقع الافتراضي"],
+["#arBtn span","View in AR","عرض بالواقع المعزز"],
+["#vrBtn span","Explore in VR","استكشف الواقع الافتراضي"],
+[".story-content .tag","BEHIND THE ARTIFACT","وراء القطعة الأثرية"],
+[".discover-heading .tag","A CLOSER LOOK","نظرة عن قرب"],
+[".links a:nth-child(1)","Home","الرئيسية"],
+[".links a:nth-child(2)","About","عن المتحف"],
+[".links a:nth-child(3)","Artifacts","القطع الأثرية"],
+[".links a:nth-child(4)","Contact","تواصل معنا"],
+[".links a:nth-child(5)","Gallery","المعرض"],
+[".links a:nth-child(6)","Visit","الزيارة"],
+[".nav-visit","PLAN YOUR VISIT","خطط لزيارتك"]
+];
+function changeLanguage(value){
+language=value;
+document.documentElement.lang=value;
+document.documentElement.dir=value==="ar"?"rtl":"ltr";
+translations.forEach(function(item){
+let element=document.querySelector(item[0]);
+if(element){
+element.innerHTML=value==="ar"?item[2]:item[1];
+}
+});
+paintFav(favBtn.classList.contains("active"));
+let open=moreText.classList.contains("show");
+readBtn.innerText=value==="ar"?(open?"عرض أقل ⌃":"اقرأ المزيد ⌄"):(open?"Read Less ⌃":"Read More ⌄");
+let item=detailData[selectedDetail];
+detailTitle.innerText=value==="ar"?item.titleAr:item.title;
+detailText.innerText=value==="ar"?item.textAr:item.text;
+try{
+localStorage.setItem("nmec-language",value);
+}catch(e){}
+}
+document.getElementById("english").onclick=function(){
+changeLanguage("en");
+};
+document.getElementById("arabic").onclick=function(){
+changeLanguage("ar");
+};
+try{
+if(localStorage.getItem("nmec-language")==="ar"){
+changeLanguage("ar");
+}
+}catch(e){}
 </script>
 </body>
 </html>
